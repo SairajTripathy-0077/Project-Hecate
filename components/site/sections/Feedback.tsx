@@ -1,0 +1,25 @@
+import type { SectionProps } from '../Site';
+import { Art, Ornament } from '../Art';
+
+export function Feedback({ site, bg }: SectionProps) {
+  const { feedback, contact } = site.c;
+  return (
+    <section style={{ background: bg }}>
+      <div className="wrap">
+        <h2 className="title middle">{feedback.title}</h2>
+        <Ornament middle />
+        <p className="lead middle">{feedback.text}</p>
+        <div className="swipe quotes">
+          {feedback.items.map((m, i) => (
+            <figure key={i} className="quote">
+              <figcaption><Art name="lotus" />{m.t}</figcaption>
+              <blockquote>{m.q}</blockquote>
+              {m.g && <p className="quote-english">In English: {m.g}</p>}
+            </figure>
+          ))}
+        </div>
+        <p className="feedback-note middle">{feedback.note} {contact.instagram && <a href={contact.instagram}>{contact.instagramName}</a>}</p>
+      </div>
+    </section>
+  );
+}

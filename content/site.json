@@ -1,0 +1,661 @@
+{
+  "site": {
+    "short": "Ritashu",
+    "book": "Book"
+  },
+  "order": [
+    {
+      "id": "need",
+      "on": true
+    },
+    {
+      "id": "year",
+      "on": true
+    },
+    {
+      "id": "tarot",
+      "on": true
+    },
+    {
+      "id": "svc",
+      "on": true
+    },
+    {
+      "id": "akashic",
+      "on": true
+    },
+    {
+      "id": "chakra",
+      "on": true
+    },
+    {
+      "id": "feedback",
+      "on": true
+    },
+    {
+      "id": "about",
+      "on": true
+    },
+    {
+      "id": "watch",
+      "on": true
+    },
+    {
+      "id": "pets",
+      "on": true
+    },
+    {
+      "id": "steps",
+      "on": true
+    },
+    {
+      "id": "questions",
+      "on": true
+    },
+    {
+      "id": "book",
+      "on": true
+    }
+  ],
+  "hero": {
+    "title": "High Priestess",
+    "by": "by Ritashu",
+    "hindi": "मन में कोई सवाल है? आइए, बात करें।",
+    "text": "Tarot, Akashic, Kundali and numerology readings, healing, and honest guidance for love, career and the year ahead. In Hindi, English and Punjabi, wherever you live.",
+    "button": "Book a reading",
+    "note": "Readings from",
+    "photo": {
+      "src": "/photos/top-of-page.webp",
+      "alt": "Ritashu seated on a white verandah in a floral outfit, smiling",
+      "y": 50
+    }
+  },
+  "facts": {
+    "on": true,
+    "items": [
+      {
+        "a": "8+ years",
+        "b": "of experience"
+      },
+      {
+        "a": "Lakhs",
+        "b": "of people guided"
+      },
+      {
+        "a": "4.9 rating",
+        "b": "on AstroSage, 151 reviews"
+      },
+      {
+        "a": "Certified",
+        "b": "tarot reader, Awaken Tarot"
+      }
+    ]
+  },
+  "need": {
+    "menu": "",
+    "title": "What is on your mind?",
+    "text": "Start with the question and see which session fits. Not sure? Message on WhatsApp for help choosing.",
+    "items": [
+      {
+        "q": "What are they feeling about me?",
+        "to": "t30"
+      },
+      {
+        "q": "Is this my twin flame?",
+        "to": "twin"
+      },
+      {
+        "q": "Which way should my career go?",
+        "to": "kundali"
+      },
+      {
+        "q": "Why does this keep happening to me?",
+        "to": "akashic"
+      },
+      {
+        "q": "How do I let go of the past?",
+        "to": "releasing"
+      },
+      {
+        "q": "My heart feels heavy. What will help?",
+        "to": "healing"
+      },
+      {
+        "q": "I only have one or two questions.",
+        "to": "t2"
+      },
+      {
+        "q": "What is my pet trying to say?",
+        "to": "pet"
+      }
+    ]
+  },
+  "year": {
+    "menu": "2027",
+    "year": "2027",
+    "title": "Your 2027, month by month",
+    "text": "2027 is the year of the Moon. This prediction goes one month at a time, so you can see what may be coming and how to meet it.",
+    "items": [
+      {
+        "a": "Career and money.",
+        "b": "Which months to push, and which to hold steady."
+      },
+      {
+        "a": "Love and relationships.",
+        "b": "What is opening, healing or asking for a decision."
+      },
+      {
+        "a": "Health and energy.",
+        "b": "When to slow down and look after yourself."
+      },
+      {
+        "a": "Good news and opportunities.",
+        "b": "The openings to watch for, month by month."
+      },
+      {
+        "a": "Blockages and remedies.",
+        "b": "What may hold you back, with remedies to clear it."
+      }
+    ]
+  },
+  "tarot": {
+    "menu": "Services",
+    "title": "Tarot reading",
+    "text": "Ask about current feelings, the next move, a job, a marriage or a decision you keep putting off. The cards are laid for your question and read with clear guidance and remedies you can use.\nShort on time? Send two questions and the answers come back as a voice note.",
+    "photo": {
+      "src": "/photos/tarot-cards.webp",
+      "alt": "Ritashu holding a fan of tarot cards",
+      "y": 50
+    }
+  },
+  "svc": {
+    "menu": "",
+    "title": "Every session, explained"
+  },
+  "akashic": {
+    "menu": "",
+    "title": "What the Akashic records hold",
+    "text": "The Akashic records are often described as a library of every soul: what it has lived, learned and still carries. Yours are read for the patterns behind your life today.\nBring the big questions. Why does this keep happening to me? What am I here to do? What is this relationship teaching me?",
+    "button": "Book this session",
+    "photo": {
+      "src": "/photos/akashic.webp",
+      "alt": "Ritashu in a garden, looking up into the light",
+      "y": 50
+    }
+  },
+  "chakra": {
+    "menu": "",
+    "title": "Seven chakras, one meditation",
+    "text": "A guided meditation that moves up through the body, one energy centre at a time.",
+    "button": "Book this session",
+    "photo": {
+      "src": "/photos/chakras.webp",
+      "alt": "Ritashu seated calmly in the evening, hands folded",
+      "y": 50
+    },
+    "dots": true,
+    "items": [
+      {
+        "a": "Crown (Sahasrara)",
+        "b": "stillness and connection"
+      },
+      {
+        "a": "Third eye (Ajna)",
+        "b": "intuition and clear sight"
+      },
+      {
+        "a": "Throat (Vishuddha)",
+        "b": "speaking your truth"
+      },
+      {
+        "a": "Heart (Anahata)",
+        "b": "love and forgiveness"
+      },
+      {
+        "a": "Solar plexus (Manipura)",
+        "b": "confidence and will"
+      },
+      {
+        "a": "Sacral (Svadhisthana)",
+        "b": "feeling and creativity"
+      },
+      {
+        "a": "Root (Muladhara)",
+        "b": "safety and steady ground"
+      }
+    ]
+  },
+  "feedback": {
+    "menu": "Feedback",
+    "title": "Feedback",
+    "text": "Real messages from clients, shared without names.",
+    "note": "Experiences differ from person to person. More on Instagram,",
+    "items": [
+      {
+        "t": "Long-time client",
+        "q": "Thank u ma’am 🙏🥺 apse reading lene ke baad mere janme jaan ayi...itni long timese apse reading le rahi hu....apki readings bohot accurate hoti hai...and I trust u",
+        "g": "I felt alive again after your reading. I have been coming to you for a long time, your readings are very accurate, and I trust you."
+      },
+      {
+        "t": "Live session",
+        "q": "Aapse mai live session mai pucha tha ki meri job kab lagegi aapne mujhe bola ki march mai apki job lag jaygi.. Aur sach mai mujhe job lag gayi mam.. Thanku so much mam. Thanku universe 🙏",
+        "g": "I asked in a live session when I would get a job. You said March, and I really did get one."
+      },
+      {
+        "t": "Meditation",
+        "q": "Ever since i started meditating with you ... I want to work more on myself ... you have given me hope to live life in a different way. My perspective changed completely.",
+        "g": ""
+      },
+      {
+        "t": "Love",
+        "q": "Apke bracelet ne sachme mere lifeme new love laya hai 😊 ... Mai khush hu abhi bohot 😊 Thanks to you 😊",
+        "g": "Your bracelet really has brought new love into my life. I am very happy now."
+      },
+      {
+        "t": "Tarot reading",
+        "q": "You solved lot of my problems. My intuition was correct. Thank you ☺️ You are godsend",
+        "g": ""
+      }
+    ]
+  },
+  "about": {
+    "menu": "About",
+    "title": "Meet Ritashu",
+    "text": "Ritashu is the reader behind High Priestess 777: a certified tarot reader who also works with angel messages, Akashic records, numerology, face reading and healing.\nWith more than 8 years of experience, Ritashu has guided lakhs of people. Love and relationships come up the most, and career, health, family and spiritual growth are just as welcome.\nEverything here is done with God’s grace and one simple aim: to bring a little more peace, happiness and harmony into your life.",
+    "photo1": {
+      "src": "/photos/ritashu-with-puppy.webp",
+      "alt": "Ritashu smiling, cheek to cheek with a Pomeranian puppy",
+      "y": 50
+    },
+    "photo2": {
+      "src": "/photos/ritashu-with-flowers.webp",
+      "alt": "Ritashu reaching up to pink bougainvillea",
+      "y": 50
+    },
+    "photo3": {
+      "src": "/photos/ritashu-smiling.webp",
+      "alt": "Ritashu smiling in a softly lit room",
+      "y": 20
+    }
+  },
+  "watch": {
+    "menu": "Videos",
+    "title": "Free readings on YouTube",
+    "text": "The most-watched videos on the channel. These are general, collective readings, so book a session when you want an answer about you.",
+    "facts": "73.1K subscribers · 9.9K videos on channel · 1 lakh+ views on top reading",
+    "button": "See all videos on YouTube",
+    "items": [
+      {
+        "url": "https://www.youtube.com/watch?v=zHCBaG-JsQg",
+        "t": "आपके पर्सन कुछ कहना चाहते हैं, सुन लो ना",
+        "s": "Their messages for you, a timeless tarot reading",
+        "len": "11:40",
+        "views": "104K"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=Vs6qaYIOdHM",
+        "t": "5 confirm signs of twin flame",
+        "s": "In Hindi",
+        "len": "5:10",
+        "views": "90K"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=SzgQdPG-iaw",
+        "t": "Today’s current feelings, next move",
+        "s": "Timeless tarot reading with guidance",
+        "len": "10:37",
+        "views": "78K"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=1gSVGyNRyic",
+        "t": "Twin flame: top 15 signs of the complete journey",
+        "s": "In Hindi",
+        "len": "24:17",
+        "views": "65K"
+      }
+    ]
+  },
+  "pets": {
+    "menu": "Pets",
+    "title": "What is your pet trying to tell you?",
+    "text": "Pets feel everything and say nothing. This session looks at what your pet is feeling, what they expect from you, and what may be bothering them.",
+    "button": "Book for your pet",
+    "photo1": {
+      "src": "/photos/pet-sunglasses.webp",
+      "alt": "A Pomeranian in tinted sunglasses",
+      "y": 50
+    },
+    "photo2": {
+      "src": "/photos/pet-red-jacket.webp",
+      "alt": "A Pomeranian in a red jacket",
+      "y": 50
+    },
+    "photo3": {
+      "src": "/photos/pet-on-chair.webp",
+      "alt": "A Pomeranian as a tiny puppy on a chair",
+      "y": 50
+    }
+  },
+  "steps": {
+    "menu": "",
+    "title": "How a session works",
+    "items": [
+      {
+        "a": "Choose",
+        "b": "Pick a session here, or share what is troubling you and get a suggestion."
+      },
+      {
+        "a": "Message",
+        "b": "Send the form. It opens WhatsApp with your details already written."
+      },
+      {
+        "a": "Confirm",
+        "b": "You get a time and payment details on WhatsApp. Your slot is set once you agree."
+      },
+      {
+        "a": "Receive",
+        "b": "Have your session, ask your questions, and keep the guidance and remedies that come with it."
+      }
+    ]
+  },
+  "questions": {
+    "menu": "Questions",
+    "title": "Before you book",
+    "items": [
+      {
+        "q": "What happens in a session?",
+        "a": "You share your question or situation, and it is read for you with guidance and remedies. Timed sessions are live and one to one, so you can ask follow-up questions as you go."
+      },
+      {
+        "q": "Which languages can I choose?",
+        "a": "Hindi, English and Punjabi. Choose whichever you are most comfortable in."
+      },
+      {
+        "q": "I live outside India. Can I book?",
+        "a": "Yes. Every session has a dollar price, and everything is arranged on WhatsApp, so you can join from anywhere. PayPal is available for payments from abroad."
+      },
+      {
+        "q": "What comes with the two-question reading?",
+        "a": "Two questions answered with tarot, sent to you as a voice note. It is the easiest way to try a reading."
+      },
+      {
+        "q": "How should I prepare?",
+        "a": "Find a quiet place and write your questions down. Open questions work best: “What should I understand about this?” tells you more than a yes or no. For Kundali, numerology and the 2027 prediction, keep your birth date, time and place ready."
+      },
+      {
+        "q": "How is this different from the YouTube videos?",
+        "a": "Channel videos are general and collective. A private session looks only at you, your question and your situation."
+      },
+      {
+        "q": "Can I change my time?",
+        "a": "Message on WhatsApp as early as you can, and another time will be worked out with you where possible."
+      },
+      {
+        "q": "Is this medical or legal advice?",
+        "a": "No. Sessions are spiritual guidance for adults aged 18 and over. Please keep seeing your doctor, and do not stop any treatment because of a reading."
+      }
+    ]
+  },
+  "book": {
+    "menu": "",
+    "title": "Book your session",
+    "text": "Share what you need and when. Your details are written into a WhatsApp message, ready for you to send."
+  },
+  "footer": {
+    "text": "For adults 18+ only. Readings, healing and remedies are offered for spiritual guidance and personal reflection. Results differ from person to person. They do not replace medical, psychological, legal or financial advice."
+  },
+  "contact": {
+    "whatsapp": "918595799705",
+    "hello": "Namaste Ritashu, I would like to book a session.",
+    "instagram": "https://www.instagram.com/tarot_rittu",
+    "instagramName": "@tarot_rittu",
+    "youtube": "https://youtube.com/@highpriestess32",
+    "youtubeName": "High Priestess 777",
+    "page": "https://www.facebook.com/share/1K2oQ2vxMf/",
+    "pageName": "Tarot reading",
+    "facebook": "https://www.facebook.com/share/1A7VxyUqcZ/",
+    "facebookName": "Ritashu Aggarwal"
+  },
+  "sessions": [
+    {
+      "id": "t2",
+      "group": "tarot",
+      "art": "new-moon",
+      "name": "2 questions",
+      "inr": 999,
+      "usd": 50,
+      "time": "",
+      "about": "Answered by voice note",
+      "good": "",
+      "ready": "",
+      "adult": false,
+      "birth": false,
+      "on": true
+    },
+    {
+      "id": "t30",
+      "group": "tarot",
+      "art": "half-moon",
+      "name": "30 minutes",
+      "inr": 6666,
+      "usd": 130,
+      "time": "",
+      "about": "One area of life, in depth",
+      "good": "",
+      "ready": "",
+      "adult": false,
+      "birth": false,
+      "on": true
+    },
+    {
+      "id": "t45",
+      "group": "tarot",
+      "art": "growing-moon",
+      "name": "45 minutes",
+      "inr": 8888,
+      "usd": 150,
+      "time": "",
+      "about": "Two or three areas together",
+      "good": "",
+      "ready": "",
+      "adult": false,
+      "birth": false,
+      "on": true
+    },
+    {
+      "id": "t60",
+      "group": "tarot",
+      "art": "full-moon",
+      "name": "1 hour",
+      "inr": 9999,
+      "usd": 200,
+      "time": "",
+      "about": "The full picture, unhurried",
+      "good": "",
+      "ready": "",
+      "adult": false,
+      "birth": false,
+      "on": true
+    },
+    {
+      "id": "y12",
+      "group": "year",
+      "art": "full-moon",
+      "name": "Full year",
+      "inr": 9999,
+      "usd": 200,
+      "time": "",
+      "about": "All 12 months of 2027",
+      "good": "",
+      "ready": "",
+      "adult": false,
+      "birth": true,
+      "on": true
+    },
+    {
+      "id": "y6",
+      "group": "year",
+      "art": "half-moon",
+      "name": "Half year",
+      "inr": 6666,
+      "usd": 150,
+      "time": "",
+      "about": "6 months",
+      "good": "",
+      "ready": "",
+      "adult": false,
+      "birth": true,
+      "on": true
+    },
+    {
+      "id": "angel",
+      "group": "read",
+      "art": "angel-wings",
+      "name": "Angel Message",
+      "inr": 5555,
+      "usd": 100,
+      "time": "20 minutes",
+      "about": "A gentle reading for the moment you are in: the angels’ message on one part of your life, with time to talk through what it means.",
+      "good": "comfort, a sign, a small push forward",
+      "ready": "one situation you want a message about",
+      "adult": false,
+      "birth": false,
+      "on": true
+    },
+    {
+      "id": "twin",
+      "group": "read",
+      "art": "twin-flames",
+      "name": "Twin Flames",
+      "inr": 7777,
+      "usd": 160,
+      "time": "40 minutes",
+      "about": "Twin flame, soulmate or a lesson? This session looks at the bond itself: what each of you is feeling now, why it pulls so strongly, and what the next step may be.",
+      "good": "separation, mixed signals, on and off love",
+      "ready": "both names, and birth dates if you have them",
+      "adult": false,
+      "birth": false,
+      "on": true
+    },
+    {
+      "id": "akashic",
+      "group": "read",
+      "art": "open-book",
+      "name": "Akashic Reading",
+      "inr": 15555,
+      "usd": 200,
+      "time": "40 minutes",
+      "about": "For the deeper questions. Your Akashic records are read for the lessons, patterns and purpose behind what keeps coming back in your life.",
+      "good": "life purpose, repeating patterns, old wounds",
+      "ready": "your full name and two or three big questions",
+      "adult": false,
+      "birth": false,
+      "on": true
+    },
+    {
+      "id": "kundali",
+      "group": "chart",
+      "art": "birth-chart",
+      "name": "Kundali Astrology",
+      "inr": 7777,
+      "usd": 120,
+      "time": "",
+      "about": "Your birth chart, read for career, marriage, money and the phases ahead, with remedies where they are needed.",
+      "good": "marriage and career timing, big decisions",
+      "ready": "birth date, exact time and place",
+      "adult": false,
+      "birth": true,
+      "on": true
+    },
+    {
+      "id": "numero",
+      "group": "chart",
+      "art": "numbers",
+      "name": "Numerology Report",
+      "inr": 6666,
+      "usd": 110,
+      "time": "",
+      "about": "What your mulank, destiny number and name say about your nature, your strengths and the numbers that support you.",
+      "good": "knowing yourself, names, lucky numbers",
+      "ready": "full name and birth date",
+      "adult": false,
+      "birth": true,
+      "on": true
+    },
+    {
+      "id": "healing",
+      "group": "heal",
+      "art": "pink-candle",
+      "name": "Healing",
+      "inr": 9999,
+      "usd": 180,
+      "time": "",
+      "about": "A pink candle session for the heart. Energy work so that what feels heavy can begin to soften.",
+      "good": "heartbreak, worry, a tiring phase",
+      "ready": "your full name and what feels heavy",
+      "adult": false,
+      "birth": false,
+      "on": true
+    },
+    {
+      "id": "releasing",
+      "group": "heal",
+      "art": "black-candle",
+      "name": "Releasing",
+      "inr": 11111,
+      "usd": 200,
+      "time": "",
+      "about": "A black candle session for letting go: old attachments, blocks, and energy that was never yours to carry.",
+      "good": "moving on, closing a chapter, feeling stuck",
+      "ready": "your full name and what you want to release",
+      "adult": false,
+      "birth": false,
+      "on": true
+    },
+    {
+      "id": "meditation",
+      "group": "heal",
+      "art": "meditation",
+      "name": "Meditation Session",
+      "inr": 6666,
+      "usd": 130,
+      "time": "",
+      "about": "A guided meditation through the seven chakras, from the root to the crown, to settle the mind and bring you back to yourself.",
+      "good": "stress, restless thoughts, starting a practice",
+      "ready": "a quiet room and comfortable clothes",
+      "adult": false,
+      "birth": false,
+      "on": true
+    },
+    {
+      "id": "sexual",
+      "group": "heal",
+      "art": "rising-energy",
+      "name": "Sexual Energies",
+      "inr": 9999,
+      "usd": 200,
+      "time": "",
+      "about": "An adults-only energies reading about attraction and intimacy in your life, handled privately and with care.",
+      "good": "distance or tension between partners",
+      "ready": "your question, in your own words",
+      "adult": true,
+      "birth": false,
+      "on": true
+    },
+    {
+      "id": "pet",
+      "group": "pets",
+      "art": "paw",
+      "name": "Pet Feelings and Expectations",
+      "inr": 2100,
+      "usd": 80,
+      "time": "",
+      "about": "What your pet is feeling, what they expect from you, and what may be bothering them. If your pet is unwell, please see your vet first.",
+      "good": "new pets, sudden changes in mood, missing a bond",
+      "ready": "your pet’s name, age and a clear photo",
+      "adult": false,
+      "birth": false,
+      "on": true
+    }
+  ]
+}

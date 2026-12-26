@@ -1,0 +1,16 @@
+# packages and builds
+node_modules/
+.next/
+.netlify/
+*.tsbuildinfo
+next-env.d.ts
+
+# practice data: bookings and photos from your own computer
+/data/
+
+# secrets
+.env*
+!.env.example
+
+.DS_Store
+Thumbs.db
