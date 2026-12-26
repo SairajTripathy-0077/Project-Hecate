@@ -58,7 +58,7 @@
 .a-sw[aria-checked='true'] span { background: #fff; transform: translateX(22px); }
 
 /* ---- home and bookings */
-.a-intro { max-width: 38em; }
+.a-intro { max-width: 38em; overflow-wrap: anywhere; }
 .a-example { margin-bottom: 14px; }
 .a-tasks { margin-top: 26px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 36px; }
 .a-task, .a-go { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 72px; padding: 10px 4px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--ink); font: inherit; font-size: 19px; font-weight: 500; line-height: 1.3; text-align: left; cursor: pointer; }
@@ -182,6 +182,13 @@ textarea.a-in { resize: vertical; field-sizing: content; }
   .a-h1 { font-size: 28px; }
 }
 
+/* a low window: the whole menu still fits */
+@media (min-width: 761px) and (max-width: 1339px) and (max-height: 700px) {
+  .a-side { gap: 0; padding: 10px 8px; }
+  .a-side .a-brand { margin-bottom: 10px; }
+  .a-nav { min-height: 52px; padding: 4px; }
+}
+
 /* ---- small laptop and tablet: the preview opens over the page */
 @media (max-width: 1079px) {
   .a-shell { grid-template-columns: 104px minmax(0, 1fr); }
@@ -207,7 +214,7 @@ textarea.a-in { resize: vertical; field-sizing: content; }
   .a-body { padding: 22px 20px 36px; scrollbar-width: none; }
   .a-tasks { grid-template-columns: minmax(0, 1fr); margin-top: 18px; }
   .a-task { min-height: 66px; font-size: 18px; }
-  .a-foot { display: flex; justify-content: space-between; margin-top: 30px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .a-foot { display: flex; flex-direction: column; align-items: flex-start; margin-top: 30px; padding-top: 10px; border-top: 1px solid var(--line); }
   .a-ses { grid-template-columns: 42px minmax(0, 1fr) minmax(0, .86fr) 54px; padding: 14px 0; }
   .a-ses .a-thumb { grid-row: 1; }
   .a-ses .a-edit { grid-column: 2 / -1; }

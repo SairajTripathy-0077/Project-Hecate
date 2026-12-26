@@ -7,7 +7,7 @@ import { CardArt } from '../site/Art';
 import { withSession } from './session';
 import { shrink } from './shrink';
 
-export type View = 'home' | 'bookings' | 'sessions' | 'page' | 'photos' | 'contact' | 'section' | 'session';
+export type View = 'home' | 'bookings' | 'sessions' | 'page' | 'photos' | 'contact' | 'password' | 'section' | 'session';
 
 /** What every box in the admin can use. "at" is a place in the content, like "hero.title" or "facts.items.0.a". */
 export type Editor = {

@@ -6,7 +6,7 @@ import { Icon, type IconName } from '../Icon';
 import { Art } from '../site/Art';
 import { EditorContext, type Editor, type View } from './editor';
 import { Preview, type Target } from './Preview';
-import { BookingList, Home, PageParts, SessionEditor, Sessions, ShowSection } from './screens';
+import { BookingList, Home, PageParts, Password, SessionEditor, Sessions, ShowSection } from './screens';
 import { Contact, EDITORS, Photos } from './sections';
 import { keepSignedIn, signOut } from './session';
 import { useBookings } from './useBookings';
@@ -24,7 +24,7 @@ const PLACES: { view: View; name: string; short: string; icon: IconName }[] = [
 
 /** Where the preview should be for each screen */
 const aimFor = (view: View, id: string) =>
-  ({ section: id === 'site' ? '.top' : `[data-sec="${id}"]`, session: `[data-svc="${id}"]`, sessions: '[data-sec="tarot"]', contact: '[data-sec="about"]', home: '', bookings: '', page: '', photos: '[data-pic="hero.photo"]' })[view];
+  ({ section: id === 'site' ? '.top' : `[data-sec="${id}"]`, session: `[data-svc="${id}"]`, sessions: '[data-sec="tarot"]', contact: '[data-sec="about"]', home: '', bookings: '', page: '', password: '', photos: '[data-pic="hero.photo"]' })[view];
 
 export function Admin({ content, stamps, practice }: { content: Content; stamps: Stamps; practice: boolean }) {
   const work = useDraft({ content, stamps });
@@ -72,7 +72,7 @@ export function Admin({ content, stamps, practice }: { content: Content; stamps:
   const session = view === 'session' ? draft.sessions.find((s) => s.id === id) : undefined;
   const Section = view === 'section' ? EDITORS[id as keyof typeof EDITORS] : undefined;
   const nested = view === 'section' || view === 'session';
-  const title = nested ? (session ? session.name || 'New session' : partName(id, draft.year.year)) : view === 'home' ? 'Namaste, Ritashu' : PLACES.find((p) => p.view === view)!.name;
+  const title = nested ? (session ? session.name || 'New session' : partName(id, draft.year.year)) : view === 'home' ? 'Namaste, Ritashu' : view === 'password' ? 'Change password' : PLACES.find((p) => p.view === view)!.name;
   const here = view === 'section' ? 'page' : view === 'session' ? 'sessions' : view;
   const n = work.changes;
   const status = work.saving ? 'Updating the website…' : n ? `${n} ${n === 1 ? 'change' : 'changes'} not on the website yet` : 'Website is up to date';
@@ -92,13 +92,14 @@ export function Admin({ content, stamps, practice }: { content: Content; stamps:
               </button>
             ))}
             <a className="a-nav a-first-low" href="/" target="_blank"><Icon name="out" size={22} /><span className="a-long">Open website</span><span className="a-abbr">Website</span></a>
+            {!practice && <button type="button" className="a-nav" aria-current={here === 'password' ? 'page' : undefined} onClick={() => go('password')}><Icon name="lock" size={22} /><span className="a-long">Change password</span><span className="a-abbr">Password</span></button>}
             {!practice && <button type="button" className="a-nav" onClick={signOut}><Icon name="leave" size={22} /><span>Sign out</span></button>}
           </nav>
 
           <div className="a-work">
             {practice && <p className="a-practice"><b>Practice copy.</b> Changes here stay on this computer.</p>}
             <header className="a-top">
-              {(nested || view === 'photos' || view === 'contact') && <button type="button" className={nested ? 'a-ico' : 'a-ico a-only-phone'} aria-label="Back" onClick={back}><Icon name="back" width={1.8} /></button>}
+              {(nested || view === 'photos' || view === 'contact' || view === 'password') && <button type="button" className={nested ? 'a-ico' : 'a-ico a-only-phone'} aria-label="Back" onClick={back}><Icon name="back" width={1.8} /></button>}
               <div className="a-grow"><h1 className="a-h1">{title}</h1><p className="a-state" role="status">{status}</p></div>
               <div className="a-pub">
                 {n > 0 && work.canUndo && <button type="button" className="a-btn2 a-undo" aria-label="Undo" onClick={work.undo}><Icon name="undo" size={18} width={1.8} /><span>Undo</span></button>}
@@ -114,7 +115,7 @@ export function Admin({ content, stamps, practice }: { content: Content; stamps:
               </div>
             )}
             <main className="a-body" ref={pane}>
-              {view === 'home' && <><Home bookings={bookings} /><div className="a-foot">{website}{!practice && <button type="button" className="a-link" onClick={signOut}><Icon name="leave" size={18} />Sign out</button>}</div></>}
+              {view === 'home' && <><Home bookings={bookings} /><div className="a-foot">{website}{!practice && <><button type="button" className="a-link" onClick={() => go('password')}><Icon name="lock" size={18} />Change password</button><button type="button" className="a-link" onClick={signOut}><Icon name="leave" size={18} />Sign out</button></>}</div></>}
               {view === 'bookings' && <BookingList bookings={bookings} />}
               {view === 'sessions' && <Sessions />}
               {view === 'page' && <PageParts />}
@@ -124,6 +125,7 @@ export function Admin({ content, stamps, practice }: { content: Content; stamps:
                   {Section && <><ShowSection id={id} /><Section /></>}
                   {view === 'photos' && <Photos />}
                   {view === 'contact' && <Contact />}
+                  {view === 'password' && <Password back={back} />}
                 </div>
               )}
             </main>

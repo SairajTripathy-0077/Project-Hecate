@@ -28,7 +28,7 @@ Do these once, in this order.
 4. **Sign-in.** In the project on Netlify open "Project configuration", then "Identity", and enable it. Under "Registration" choose **Invite only**.
 5. **Invite.** Under "Identity", then "Users", invite Ritashu's email address, and your own.
 6. **Role.** Open each invited person there, choose "Edit settings" and type `admin` under Roles. Without it the admin stays closed for them.
-7. **Password.** The invitation email has a link. It opens the website and asks for a password. After that the admin is at `your-address/admin`.
+7. **Password.** The invitation email has a link. It opens the website and asks for a password. After that the admin is at `your-address/admin`. There you can change the password whenever you want.
 8. **Try it.** Change one price in the admin, press Update website, and look at the website on another phone. Send one booking from the form and find it in the admin.
 9. **Domain.** In Netlify open "Domain management" and add the domain. When it works, deploy once more, so that shared links show the new address.
 
@@ -36,7 +36,7 @@ After that, every push to the main branch goes online by itself.
 
 ## What Ritashu can do alone
 
-Prices, sessions, words, photos, feedback, videos, questions, the yearly prediction, the order of the page, the phone number and social links, and all booking requests. It works on a phone.
+Prices, sessions, words, photos, feedback, videos, questions, the yearly prediction, the order of the page, the phone number and social links, the password, and all booking requests. It works on a phone.
 
 New kinds of sections, a different look, or payments need a change in the code.
 

@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Art } from '../site/Art';
+import { statusOf } from './session';
 
 type Step = 'wait' | 'signin' | 'forgot' | 'sent' | 'invite' | 'recovery' | 'closed';
 const WORDS: Record<Step, string> = {
@@ -13,8 +14,6 @@ const WORDS: Record<Step, string> = {
   closed: 'The admin opens on the live website. On your own computer, start the website with “npm run dev”.',
 };
 const identity = () => import('@netlify/identity');
-/** The answer of the sign-in service, or undefined when it could not be reached */
-const statusOf = (e: any): number | undefined => e?.status ?? e?.cause?.status;
 
 /** Sign in, accept an invitation, or choose a new password. Netlify Identity keeps the accounts. */
 export function SignIn({ message = '', closed = false }: { message?: string; closed?: boolean }) {

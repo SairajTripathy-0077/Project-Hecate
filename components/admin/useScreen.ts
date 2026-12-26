@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useSyncExternalStore } from 'react';
 import type { View } from './editor';
 
 // Which screen is open is kept in the address, like #session/healing, so the Back button of a phone works.
-const VIEWS: View[] = ['home', 'bookings', 'sessions', 'page', 'photos', 'contact', 'section', 'session'];
+const VIEWS: View[] = ['home', 'bookings', 'sessions', 'page', 'photos', 'contact', 'password', 'section', 'session'];
 const listen = (tell: () => void) => { addEventListener('hashchange', tell); return () => removeEventListener('hashchange', tell); };
 
 export function useScreen() {
