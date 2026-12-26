@@ -23,7 +23,7 @@ test('a session that is switched off leaves every part of the page', () => {
   assert.ok(!site.tarot.some((s) => s.id === 't2'));
   assert.ok(!site.asks.some((a) => a.session.id === 't2'));
   assert.ok(!site.groups.some((g) => g.items.some((s) => s.id === 't2')));
-  assert.equal(site.lowest, '₹2,100 / $80');
+  assert.equal(site.lowest, '₹2,555 / $80');
 });
 
 test('light sections take turns, and a curve leads into each rose block', () => {

@@ -326,8 +326,8 @@
       "y": 50
     },
     "photo2": {
-      "src": "/photos/pet-red-jacket.webp",
-      "alt": "A Pomeranian in a red jacket",
+      "src": "/photos/ritashu-with-puppy.webp",
+      "alt": "Ritashu smiling, cheek to cheek with a Pomeranian puppy",
       "y": 50
     },
     "photo3": {
@@ -647,7 +647,7 @@
       "group": "pets",
       "art": "paw",
       "name": "Pet Feelings and Expectations",
-      "inr": 2100,
+      "inr": 2555,
       "usd": 80,
       "time": "",
       "about": "What your pet is feeling, what they expect from you, and what may be bothering them. If your pet is unwell, please see your vet first.",
