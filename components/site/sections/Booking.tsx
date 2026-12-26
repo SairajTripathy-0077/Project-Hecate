@@ -36,6 +36,7 @@ function Form({ site, chosen, choose }: SectionProps) {
   const [warn, setWarn] = useState(false);
   const [today, setToday] = useState('');
   const sessionBox = useRef<HTMLDivElement>(null);
+  const readyBox = useRef<HTMLDivElement>(null);
   useEffect(() => setToday(new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10)), []);
 
   const picking = pickingFor === chosen;
@@ -57,8 +58,10 @@ function Form({ site, chosen, choose }: SectionProps) {
       zone: Intl.DateTimeFormat().resolvedOptions().timeZone, lang: get('lang'), note: get('note'), website: get('website'),
     };
     const text = whatsappMessage(form, session.label, session.price);
+    // The box with the WhatsApp button opens below this one. The page moves only when the box is not fully on the screen.
+    flushSync(() => setWritten({ session: session.id, text }));
+    readyBox.current?.scrollIntoView({ block: 'nearest' });
     if (text === message) return;
-    setWritten({ session: session.id, text });
     // The request is also kept for the admin. If that fails, the WhatsApp message still works.
     sendBooking(form).catch(() => {});
   }
@@ -104,7 +107,7 @@ function Form({ site, chosen, choose }: SectionProps) {
       <button type="submit" className="wide btn">Write my WhatsApp message</button>
       <p className="wide privacy-line">Your details are used only to arrange your session. <a href="/privacy">Privacy</a></p>
       {message && (
-        <div className="wide ready" role="status">
+        <div className="wide ready" role="status" ref={readyBox}>
           <p className="ready-title">Your message is ready</p>
           <p className="ready-text">{message}</p>
           <a className="btn" href={site.whatsapp(message)}>Open WhatsApp and send</a>

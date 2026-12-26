@@ -299,7 +299,7 @@ textarea.box { resize: vertical; }
 .form > .btn { min-height: 56px; font: inherit; font-size: 20px; font-weight: 600; cursor: pointer; }
 .privacy-line { font-size: 16px; line-height: 1.45; color: var(--soft); }
 .trap { position: absolute; left: -9999px; }
-.ready { padding: 20px; border-radius: 12px; background: #fdeaf1; }
+.ready { padding: 20px; border-radius: 12px; background: #fdeaf1; scroll-margin: 80px 0 76px; }
 .ready-title { margin-bottom: 8px; font-weight: 600; }
 .ready-text { margin-bottom: 14px; white-space: pre-line; overflow-wrap: anywhere; }
 .ready .btn { display: block; padding: 12px 20px; }
