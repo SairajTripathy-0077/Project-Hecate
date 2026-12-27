@@ -150,6 +150,18 @@ export const EDITORS: Record<Exclude<keyof Content, 'order' | 'sessions' | 'cont
       <Area at="watch.text" label="Text" />
       <Text at="watch.facts" label="Channel numbers" help="Leave empty to hide this line." />
       <Text at="watch.button" label="Button" />
+      <List<Content['watch']['reels'][number]> at="watch.reels" label="Instagram reels" add="Add a reel" newestFirst name={(it) => it.t || 'New reel'} small={(it) => it.s}>
+        {(at) => (
+          <>
+            <Link at={at + '.url'} label="Instagram link" hint="https://www.instagram.com/reel/" />
+            <Text at={at + '.t'} label="Title" />
+            <Text at={at + '.s'} label="Line under the title" />
+            <Text at={at + '.tag'} label="Small label" hint="Viral on Instagram" help="Leave empty for no label." />
+          </>
+        )}
+      </List>
+      <Text at="watch.reelsTitle" label="Title above the reels" />
+      <Text at="watch.reelsButton" label="Button under the reels" />
       <Menu part="watch" />
     </>
   ),

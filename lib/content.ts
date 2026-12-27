@@ -37,7 +37,11 @@ export type Content = {
   feedback: { menu: string; title: string; text: string; note: string; items: { t: string; q: string; g: string }[] };
   moon: { menu: string; title: string; text: string; button: string; photo: Photo; items: Pair[] };
   about: { menu: string; title: string; text: string; photo1: Photo; photo2: Photo; photo3: Photo };
-  watch: { menu: string; title: string; text: string; facts: string; button: string; items: { url: string; t: string; s: string; len: string; views: string }[] };
+  watch: {
+    menu: string; title: string; text: string; facts: string; button: string; items: { url: string; t: string; s: string; len: string; views: string }[];
+    /** Instagram, under the YouTube videos */
+    reelsTitle: string; reelsButton: string; reels: { url: string; tag: string; t: string; s: string }[];
+  };
   pets: { menu: string; title: string; text: string; button: string; photo1: Photo; photo2: Photo; photo3: Photo; photo4: Photo };
   steps: { menu: string; title: string; items: Pair[] };
   questions: { menu: string; title: string; items: { q: string; a: string }[] };
@@ -72,6 +76,7 @@ export const BLANK: Record<string, object> = {
   'feedback.items': { t: '', q: '', g: '' },
   'moon.items': { a: '', b: '' },
   'watch.items': { url: '', t: '', s: '', len: '', views: '' },
+  'watch.reels': { url: '', tag: '', t: '', s: '' },
   'steps.items': { a: '', b: '' },
   'questions.items': { q: '', a: '' },
   sessions: { id: '', group: 'read', art: 'growing-moon', name: '', inr: '', usd: '', time: '', about: '', good: '', ready: '', adult: false, birth: false, on: true },
@@ -159,6 +164,8 @@ export function link(typed: string): string {
   if (!text) return '';
   try {
     const url = new URL(/^https:\/\//i.test(text) ? text : 'https://' + text);
+    // a copied Instagram link ends in a code that points back to the person who copied it
+    if (/(^|\.)instagram\.com$/.test(url.hostname)) url.search = '';
     return url.protocol === 'https:' && url.hostname.includes('.') && !url.username ? url.href : '';
   } catch {
     return '';

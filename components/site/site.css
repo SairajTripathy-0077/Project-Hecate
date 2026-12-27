@@ -259,6 +259,21 @@ details[open] .plus { transform: rotate(45deg); }
 .video-views { margin-top: 4px; font-size: 16px; font-weight: 600; color: var(--rose); }
 .all-videos { margin-top: 22px; text-align: center; }
 .all-videos .btn { padding: 11px 30px; }
+/* Instagram: a small upright picture with the words next to it */
+.reels { margin-top: clamp(44px, 5cqi, 70px); }
+.reels-title { font: 400 clamp(30px, 3.1cqi, 44px)/1.15 var(--serif); color: var(--rose); text-align: center; }
+.reel-list { margin-top: clamp(18px, 2.2cqi, 30px); gap: 16px clamp(18px, 2.6cqi, 32px); }
+.reel { display: flex; align-items: center; gap: clamp(16px, 2cqi, 26px); padding: 14px; border: 1px solid #f0b9cd; border-radius: 18px; background: #fff; color: var(--ink); text-decoration: none; transition: border-color .15s; }
+.reel:hover { border-color: var(--rose-line); }
+.reel:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.reel-pic { flex: none; align-self: stretch; width: clamp(104px, 11cqi, 140px); min-height: 168px; aspect-ratio: auto; }
+.reel-pic > svg:first-child { width: 210%; margin: -105% 0 0 -105%; }
+.reel-pic .video-play { width: 50px; height: 50px; margin: -25px 0 0 -25px; }
+.reel-words { min-width: 0; }
+.reel-words > * { display: block; }
+.reel-words > .reel-tag { display: inline-block; margin-bottom: 8px; padding: 1px 13px; border-radius: 999px; background: var(--rose); color: #fff; font-size: 15px; font-weight: 600; }
+.reel .video-title { margin-top: 0; }
+.reel-words > .reel-go { display: flex; align-items: center; gap: 7px; margin-top: 10px; font-size: 16px; font-weight: 600; color: var(--rose); }
 
 /* ---- pets */
 .pets { background: linear-gradient(110deg, #fbdce7, #f6bfd2); }

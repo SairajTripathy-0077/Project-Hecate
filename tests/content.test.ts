@@ -79,6 +79,8 @@ test('something added to the code later also reaches content that was saved befo
   assert.equal(ids.indexOf('pets'), ids.indexOf('watch') + 1);
   const { photo4, ...pets } = ORIGINAL.pets; // saved when there were three photos
   assert.deepEqual(merge(saved({ pets: pets as Content['pets'] })).pets.photo4, photo4);
+  const { reels, ...watch } = ORIGINAL.watch; // saved when there were only YouTube videos
+  assert.deepEqual(merge(saved({ watch: watch as Content['watch'] })).watch.reels, reels);
 });
 
 test('a section saved without its photo gets the original photo back', () => {
@@ -101,6 +103,7 @@ test('only real https links are kept', () => {
   assert.equal(link('data:text/html,x'), '');
   assert.equal(link('hello'), '');
   assert.equal(link('www.youtube.com/watch?v=1'), 'https://www.youtube.com/watch?v=1');
+  assert.equal(link('https://www.instagram.com/reel/AbC1/?igsh=someone'), 'https://www.instagram.com/reel/AbC1/'); // without the code of the person who copied it
   assert.equal(link('http://instagram.com/a'), 'https://instagram.com/a');
 });
 

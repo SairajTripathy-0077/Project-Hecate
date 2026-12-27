@@ -70,7 +70,7 @@ export function buildSite(c: Content) {
       facts: { ...c.facts, items: filled(c.facts.items, 'a') },
       feedback: { ...c.feedback, items: filled(c.feedback.items, 'q') },
       moon: { ...c.moon, items: filled(c.moon.items, 'a') },
-      watch: { ...c.watch, items: filled(c.watch.items, 't') },
+      watch: { ...c.watch, items: filled(c.watch.items, 't'), reels: filled(c.watch.reels, 't') },
       steps: { ...c.steps, items: filled(c.steps.items, 'a') },
       questions: { ...c.questions, items: filled(c.questions.items, 'q') },
     },

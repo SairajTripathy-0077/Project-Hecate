@@ -56,7 +56,7 @@ export function partName(id: string, year = ORIGINAL.year.year): string {
   const names: Record<string, string> = {
     site: 'Top bar', hero: 'Top of the page', facts: 'Experience and rating', need: 'Quick questions', year: year + ' prediction', tarot: 'Tarot',
     svc: 'All sessions', care: 'Counselling and self-love', akashic: 'Akashic records', chakra: 'Seven chakras', feedback: 'Client feedback',
-    moon: 'Full moon and new moon', about: 'About Ritashu', watch: 'YouTube videos', pets: 'Pets', steps: 'Booking steps', questions: 'Questions and answers', book: 'Booking form', footer: 'Bottom of the page',
+    moon: 'Full moon and new moon', about: 'About Ritashu', watch: 'Videos and reels', pets: 'Pets', steps: 'Booking steps', questions: 'Questions and answers', book: 'Booking form', footer: 'Bottom of the page',
   };
   return names[id] ?? '';
 }
