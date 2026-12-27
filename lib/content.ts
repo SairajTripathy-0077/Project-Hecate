@@ -35,7 +35,6 @@ export type Content = {
   akashic: { menu: string; title: string; text: string; button: string; photo: Photo };
   chakra: { menu: string; title: string; text: string; button: string; photo: Photo; dots: boolean; items: Pair[] };
   feedback: { menu: string; title: string; text: string; note: string; items: { t: string; q: string; g: string }[] };
-  /** Without a photo (an empty src) the section shows the drawn moon cards */
   moon: { menu: string; title: string; text: string; button: string; photo: Photo; items: Pair[] };
   about: { menu: string; title: string; text: string; photo1: Photo; photo2: Photo; photo3: Photo };
   watch: { menu: string; title: string; text: string; facts: string; button: string; items: { url: string; t: string; s: string; len: string; views: string }[] };

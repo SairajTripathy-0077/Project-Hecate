@@ -7,7 +7,6 @@ import { Area, Choose, Go, Link, List, Phone, PhotoBox, Text, Toggle, useEditor,
 
 type Item<K extends 'need' | 'feedback' | 'watch' | 'questions'> = Content[K]['items'][number];
 const PARAGRAPHS = 'Press Enter to start a new paragraph.';
-const NO_MOON_PHOTO = 'Two moon cards are shown until you add a photo here.';
 const Menu = ({ part }: { part: SectionId }) => <Text at={part + '.menu'} label="Name in the menu" help="Leave empty to keep it out of the menu." />;
 
 function Pairs({ part, label: title, add, first, second }: { part: 'facts' | 'year' | 'chakra' | 'moon' | 'steps'; label: string; add: string; first: string; second: string }) {
@@ -116,7 +115,7 @@ export const EDITORS: Record<Exclude<keyof Content, 'order' | 'sessions' | 'cont
     <>
       <Text at="moon.title" label="Title" />
       <Area at="moon.text" label="Text" help={PARAGRAPHS} />
-      <PhotoBox at="moon.photo" label="Photo" empty={NO_MOON_PHOTO} />
+      <PhotoBox at="moon.photo" label="Photo" />
       <Pairs part="moon" label="What it covers" add="Add a line" first="Bold words" second="Text" />
       <Text at="moon.button" label="Button" />
       <Go to="session" id="moon">Change the price</Go>
@@ -202,7 +201,7 @@ export function Photos() {
       <PhotoBox at="care.photo" label="Counselling and self-love" />
       <PhotoBox at="akashic.photo" label="Akashic records" />
       <PhotoBox at="chakra.photo" label="Seven chakras" />
-      <PhotoBox at="moon.photo" label="Full moon and new moon" empty={NO_MOON_PHOTO} />
+      <PhotoBox at="moon.photo" label="Full moon and new moon" />
       <PhotoBox at="about.photo1" label="About Ritashu, large" />
       <PhotoBox at="about.photo2" label="About Ritashu, left" />
       <PhotoBox at="about.photo3" label="About Ritashu, right" />

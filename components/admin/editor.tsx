@@ -143,8 +143,7 @@ export function Year() {
   );
 }
 
-/** "empty" says what the website shows while there is no photo yet */
-export function PhotoBox({ at, label, empty }: { at: string; label: string; empty?: string }) {
+export function PhotoBox({ at, label }: { at: string; label: string }) {
   const { draft, put, change, look, say } = useEditor();
   const [sending, setSending] = useState(false);
   const photo: Photo = getAt(draft, at);
@@ -173,17 +172,13 @@ export function PhotoBox({ at, label, empty }: { at: string; label: string; empt
 
   return (
     <div className="a-ph">
-      {photo.src && <img src={photo.src} alt="" style={{ objectPosition: `50% ${photo.y}%` }} />}
+      <img src={photo.src} alt="" style={{ objectPosition: `50% ${photo.y}%` }} />
       <div className="a-ph-side">
         <div className="a-ph-top"><Label>{label}</Label>
-          <label className="a-btn2 a-file">{sending ? 'Sending…' : photo.src ? 'Change photo' : 'Add a photo'}<input type="file" accept="image/*" disabled={sending} aria-label={(photo.src ? 'Change photo: ' : 'Add a photo: ') + label} onChange={(e) => { choose(e.target.files?.[0]); e.target.value = ''; }} /></label>
+          <label className="a-btn2 a-file">{sending ? 'Sending…' : 'Change photo'}<input type="file" accept="image/*" disabled={sending} aria-label={'Change photo: ' + label} onChange={(e) => { choose(e.target.files?.[0]); e.target.value = ''; }} /></label>
         </div>
-        {photo.src ? (
-          <>
-            <label className="a-f"><Label>What the photo shows</Label><input className="a-in" type="text" value={photo.alt} placeholder="Ritashu holding tarot cards" onFocus={show} onChange={(e) => put(at + '.alt', e.target.value)} /></label>
-            <label className="a-f"><Label>Move the photo up or down</Label><input className="a-range" type="range" min="0" max="100" value={photo.y} onFocus={show} onChange={(e) => put(at + '.y', Number(e.target.value))} /></label>
-          </>
-        ) : <Help>{empty}</Help>}
+        <label className="a-f"><Label>What the photo shows</Label><input className="a-in" type="text" value={photo.alt} placeholder="Ritashu holding tarot cards" onFocus={show} onChange={(e) => put(at + '.alt', e.target.value)} /></label>
+        <label className="a-f"><Label>Move the photo up or down</Label><input className="a-range" type="range" min="0" max="100" value={photo.y} onFocus={show} onChange={(e) => put(at + '.y', Number(e.target.value))} /></label>
       </div>
     </div>
   );

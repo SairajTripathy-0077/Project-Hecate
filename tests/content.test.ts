@@ -81,8 +81,9 @@ test('something added to the code later also reaches content that was saved befo
   assert.deepEqual(merge(saved({ pets: pets as Content['pets'] })).pets.photo4, photo4);
 });
 
-test('a photo added to the moon section is kept', () => {
-  assert.equal(clean('moon', { ...ORIGINAL.moon, photo: { src: '/uploads/a-1.webp', alt: 'Ritashu under the full moon', y: 30 } }).photo.src, '/uploads/a-1.webp');
+test('a section saved without its photo gets the original photo back', () => {
+  assert.equal(clean('moon', { ...ORIGINAL.moon, photo: { src: '', alt: '', y: 50 } }).photo.src, ORIGINAL.moon.photo.src);
+  assert.equal(clean('moon', { ...ORIGINAL.moon, photo: { src: '/uploads/a-1.webp', alt: '', y: 30 } }).photo.src, '/uploads/a-1.webp');
 });
 
 test('values that do not belong are not saved', () => {
