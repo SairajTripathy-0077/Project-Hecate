@@ -14,7 +14,7 @@ export function Need({ site, bg, choose }: SectionProps) {
           {site.asks.map(({ q, session }, i) => (
             <a key={i} className="ask" href="#s-book" onClick={() => choose(session.id)}>
               <CardArt name={session.art} />
-              <span className="ask-words"><span className="ask-q">{q}</span><span className="ask-to">{session.label}, {session.price}</span></span>
+              <span className="ask-words"><span className="ask-q">{q}</span><span className="ask-to">{session.label}, <span className="whole">{session.price}</span></span></span>
               <Icon name="arrow" size={20} width={1.8} />
             </a>
           ))}

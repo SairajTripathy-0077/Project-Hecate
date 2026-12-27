@@ -1,7 +1,7 @@
 import { ART } from './drawings';
 
 const BOXES = {
-  'star-wheel': '0 0 600 600', 'arch-frame': '0 0 400 560', ornament: '0 0 300 28', diya: '0 0 100 90',
+  'star-wheel': '0 0 600 600', 'arch-frame': '0 0 400 560', 'arch-tall': '0 0 400 700', ornament: '0 0 300 28', diya: '0 0 100 90',
   lotus: '0 0 100 58', chakra: '0 0 40 40', 'year-wheel': '0 0 600 600',
 };
 

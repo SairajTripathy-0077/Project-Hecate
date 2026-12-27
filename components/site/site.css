@@ -69,6 +69,14 @@ details[open] .plus { transform: rotate(45deg); }
 .arch-photo .photo { height: 100%; }
 .arch-photo svg, .arch-frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .arch-frame { color: var(--gold); }
+/* longer sides, for a whole person: the same arch in a box of 400 by 700 */
+.arch.tall { aspect-ratio: 400 / 700; }
+.tall .arch-photo { clip-path: polygon(0 100%, 0 30%, .45% 26.98%, 1.72% 24.3%, 3.71% 21.94%, 6.3% 19.85%, 9.37% 18.01%, 12.81% 16.38%, 16.52% 14.91%, 20.37% 13.58%, 24.26% 12.34%, 28.07% 11.17%, 31.69% 10.02%, 35% 8.86%, 38.22% 7.58%, 41.03% 6.34%, 43.48% 5.1%, 45.57% 3.86%, 47.33% 2.61%, 48.8% 1.32%, 50% 0, 51.2% 1.32%, 52.67% 2.61%, 54.43% 3.86%, 56.52% 5.1%, 58.97% 6.34%, 61.78% 7.58%, 65% 8.86%, 68.31% 10.02%, 71.93% 11.17%, 75.74% 12.34%, 79.63% 13.58%, 83.48% 14.91%, 87.19% 16.38%, 90.63% 18.01%, 93.7% 19.85%, 96.29% 21.94%, 98.28% 24.3%, 99.55% 26.98%, 100% 30%, 100% 100%); }
+
+/* Lines with a gold star in front */
+.star-list { margin: 16px 0 24px; }
+.star-list li { display: flex; gap: 12px; align-items: baseline; padding: 10px 0; border-top: 1px solid rgba(243, 203, 142, .35); }
+.star-list svg { flex: none; fill: var(--gold); }
 
 /* ---- top bar */
 .top { position: sticky; top: 0; z-index: 9; background: var(--rose-deep); color: #fff; border-bottom: 1px solid rgba(243, 203, 142, .5); }
@@ -77,12 +85,13 @@ details[open] .plus { transform: rotate(45deg); }
 .top-row { max-width: 1200px; margin: 0 auto; padding: 8px 20px; display: flex; align-items: center; gap: 20px; }
 .brand { display: flex; align-items: center; gap: 12px; min-height: 48px; margin-right: auto; font: 400 27px/1 var(--swash); }
 .brand svg { width: 44px; color: var(--gold); }
-.menu { display: flex; gap: 4px; }
+.menu { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 4px; }
 .menu a { padding: 9px 12px; font-weight: 500; }
 .menu a:hover { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 6px; }
 .top .top-book { padding: 8px 26px; color: var(--rose); }
 .burger { display: none; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; }
-.drawer { position: absolute; left: 0; right: 0; top: 100%; padding: 6px 20px 20px; background: var(--rose-deep); border-bottom: 1px solid var(--gold); box-shadow: 0 24px 40px rgba(60, 4, 30, .45); }
+/* never taller than the screen, so the last names can be reached on a small phone */
+.drawer { position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100dvh - 66px); box-sizing: border-box; overflow-y: auto; padding: 6px 20px 20px; background: var(--rose-deep); border-bottom: 1px solid var(--gold); box-shadow: 0 24px 40px rgba(60, 4, 30, .45); }
 .drawer a { display: block; padding: 13px 2px; border-bottom: 1px solid rgba(243, 203, 142, .3); font: 400 23px/1.6 var(--serif); }
 
 /* ---- first screen */
@@ -131,6 +140,8 @@ details[open] .plus { transform: rotate(45deg); }
 .ask-q { display: block; font: 400 clamp(21px, 1.9cqi, 25px)/1.25 var(--serif); font-variant-ligatures: none; color: var(--rose); }
 .ask-to { display: block; margin-top: 3px; font-size: 17px; line-height: 1.4; }
 .ask .icon { color: var(--rose-line); }
+/* a price is never cut in two at the end of a line */
+.whole { white-space: nowrap; }
 
 /* ---- the year ahead */
 .year { background: radial-gradient(ellipse 60% 70% at 28% 45%, #cf3e78 0, #a81a5e 50%, #8e1049 100%); }
@@ -141,9 +152,6 @@ details[open] .plus { transform: rotate(45deg); }
 .wheel-box p { position: absolute; left: 0; right: 0; top: 43.5%; text-align: center; font: 400 13.7cqi/1 var(--serif); }
 .year .half { flex-grow: 1.1; }
 .year .lead { margin: 18px 0 6px; }
-.year-items { margin: 16px 0 24px; }
-.year-items li { display: flex; gap: 12px; align-items: baseline; padding: 10px 0; border-top: 1px solid rgba(243, 203, 142, .35); }
-.year-items svg { flex: none; fill: var(--gold); }
 .plans { display: flex; flex-wrap: wrap; gap: 14px; }
 .plan { flex: 1 1 210px; padding: 20px; border: 1px solid var(--gold); border-radius: 16px; }
 .plan-name { font: 400 25px/1.2 var(--serif); }
@@ -175,7 +183,9 @@ details[open] .plus { transform: rotate(45deg); }
 .tab { flex: none; min-height: 46px; padding: 8px 22px; border: 1px solid var(--rose-line); border-radius: 999px; background: #fff; color: var(--rose); font: inherit; font-weight: 600; cursor: pointer; }
 .tab[aria-pressed='true'] { background: var(--rose); color: #fff; }
 .svc-list { margin-top: 14px; }
-.svc { position: relative; padding: 26px 0; border-bottom: 1px solid #f0b9cd; display: grid; grid-template: 'art head' auto 'art body' 1fr / 150px minmax(0, 1fr); gap: 10px 26px; }
+.svc { position: relative; padding: 26px 0; border-bottom: 1px solid #f0b9cd; display: grid; grid-template: 'art head' auto 'art body' 1fr / var(--art, 150px) minmax(0, 1fr); gap: 10px 26px; }
+/* the last one of an odd number has the row to itself */
+.two > .svc:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .svc > .card-art { grid-area: art; border-radius: 10px; box-shadow: 0 12px 26px rgba(122, 11, 63, .26); }
 .svc-head { grid-area: head; min-width: 0; }
 .svc-head h3 { font-size: clamp(24px, 2.3cqi, 31px); line-height: 1.15; color: var(--rose); }
@@ -191,7 +201,16 @@ details[open] .plus { transform: rotate(45deg); }
 .svc-more b { color: var(--rose); }
 .svc-body .btn { margin-top: 14px; padding: 9px 28px; }
 
-/* ---- Akashic records and chakras */
+/* ---- counselling and self-love: the photo stays next to the sessions while they scroll by */
+.care { --art: 122px; }
+.care-row { display: grid; grid-template-columns: minmax(0, 1fr) clamp(250px, 30cqi, 380px); gap: 40px clamp(36px, 6cqi, 84px); align-items: start; }
+.care-photo { order: 2; position: sticky; top: 84px; padding: 62px 16px 0; filter: drop-shadow(0 14px 26px rgba(122, 11, 63, .28)); }
+.care .arch-frame { color: #cf7a9e; }
+.care .svc:last-child { border-bottom: 0; }
+.care-note { padding: 14px 18px; border: 1px solid #e9a9c1; border-radius: 14px; background: #fff; font-size: 17px; line-height: 1.5; }
+.care-note a { font-weight: 600; white-space: nowrap; }
+
+/* ---- Akashic records, chakras and the moon */
 .feature { background: linear-gradient(#8e1049, #b52767 55%, #8e1049); }
 .feature .wrap { padding-block: clamp(26px, 3.4cqi, 48px) clamp(44px, 5cqi, 70px); justify-content: center; gap: 34px clamp(36px, 7cqi, 100px); }
 .feature.flip .wrap { flex-wrap: wrap-reverse; }
@@ -203,6 +222,18 @@ details[open] .plus { transform: rotate(45deg); }
 .chakras { margin-top: 18px; }
 .chakras li { display: flex; gap: 14px; align-items: center; padding: 8px 0; border-top: 1px solid rgba(243, 203, 142, .35); line-height: 1.35; }
 .chakras svg { flex: none; width: 30px; }
+
+/* the new moon and the full moon, side by side */
+.moons { position: relative; flex: 1 1 min(100%, 330px); max-width: 470px; min-width: 0; padding: 5% 0; }
+.moons-halo { position: absolute; left: 1%; top: 50%; width: 98%; transform: translateY(-50%); color: rgba(247, 214, 166, .55); }
+.moons-halo svg { width: 100%; }
+.moons-cards { position: relative; display: flex; justify-content: center; }
+.moons-cards .card-art { width: 43%; border-radius: 12px; box-shadow: 0 18px 40px rgba(60, 4, 30, .5); }
+.moons-cards .card-art:first-child { margin-right: -3%; transform: rotate(-7deg); }
+.moons-cards .card-art:last-child { margin-left: -3%; transform: rotate(7deg) translateY(2%); }
+.moons-lamps { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: 7%; margin-top: -3%; }
+.moons-lamps svg { width: 13%; }
+.moons-lamps svg:nth-child(2) { width: 17%; }
 
 /* ---- feedback */
 .quotes { display: block; columns: 3; column-gap: 28px; margin-top: clamp(22px, 3cqi, 40px); }
@@ -250,12 +281,15 @@ details[open] .plus { transform: rotate(45deg); }
 .pets-name { margin-top: 18px; font: 400 25px/1.25 var(--serif); font-variant-ligatures: none; color: var(--rose); }
 .pets-price { margin-top: 2px; font-size: 22px; font-weight: 600; }
 .pets .btn { margin-top: 18px; padding: 12px 30px; font-size: 19px; }
-.ovals { flex: 1.2 1 min(100%, 340px); min-width: 0; display: flex; justify-content: center; align-items: center; gap: clamp(8px, 1.4cqi, 20px); }
-.oval { flex: 0 1 26%; min-width: 0; padding: 9px; box-sizing: border-box; border: 1px solid var(--rose-line); border-radius: 50%; }
-.oval:nth-child(2) { flex-basis: 48%; }
+/* a large photo in the middle, with the small ones around its lower half like a garland */
+.ovals { position: relative; flex: 1.2 1 min(100%, 340px); min-width: 0; max-width: 580px; margin-inline: auto; aspect-ratio: 100 / 105; }
+.oval { position: absolute; width: 30%; padding: 1.6%; box-sizing: border-box; border: 1px solid var(--rose-line); border-radius: 50%; }
 .oval .photo { aspect-ratio: 3 / 4; border-radius: 50%; }
-/* the middle one is round, so a person and a pet both fit */
-.oval:nth-child(2) .photo { aspect-ratio: 1; }
+.oval:nth-child(1) { left: 0; top: 39%; }
+.oval:nth-child(2) { left: 25%; top: 0; width: 50%; }
+.oval:nth-child(2) .photo { aspect-ratio: 4 / 5; }
+.oval:nth-child(3) { right: 0; top: 39%; }
+.oval:nth-child(4) { left: 35%; bottom: 0; }
 
 /* ---- how a session works */
 .steps { margin-top: clamp(26px, 4cqi, 52px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
@@ -335,10 +369,15 @@ textarea.box { resize: vertical; }
   .site :is(.plus, .card, .btn) { transition: none; }
 }
 
+/* the names in the menu need about 1080 px next to the logo and the button */
+@container site (max-width: 1100px) {
+  .menu { display: none; }
+  .burger { display: block; }
+}
+
 /* ---- tablet */
 @container site (max-width: 1000px) {
-  .menu, .stars, .book-lamps { display: none; }
-  .burger { display: block; }
+  .stars, .book-lamps { display: none; }
   .quotes { columns: 2; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .svc { grid-template: 'art head' auto 'body body' 1fr / 104px minmax(0, 1fr); gap: 16px 18px; }
@@ -382,6 +421,10 @@ textarea.box { resize: vertical; }
   .svc-body { display: none; padding-bottom: 12px; }
   .svc.open .svc-body { display: block; }
   .svc.open .plus { transform: rotate(45deg); }
+
+  .care-row { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .care-photo { order: 0; position: static; width: 262px; margin-inline: auto; }
+  .moons { max-width: 330px; margin-inline: auto; }
 
   .steps { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .step { flex-direction: row; gap: 18px; }

@@ -76,7 +76,7 @@ function Form({ site, chosen, choose }: SectionProps) {
       <div className="wide pick-box" ref={sessionBox}>
         <p className="form-label" id="f-session">Session</p>
         <button type="button" className="box pick" aria-expanded={picking} aria-describedby="f-session" onClick={() => { setPickingFor(picking ? null : chosen); setWarn(false); }}>
-          <span>{session ? `${session.label}, ${session.price}` : 'Choose a session'}</span><Icon name="down" size={16} width={2} />
+          <span>{session ? <>{session.label}, <span className="whole">{session.price}</span></> : 'Choose a session'}</span><Icon name="down" size={16} width={2} />
         </button>
         {warn && !session && <p className="warn" role="alert">Please choose a session.</p>}
         {picking && (

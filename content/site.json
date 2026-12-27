@@ -21,6 +21,10 @@
       "on": true
     },
     {
+      "id": "care",
+      "on": true
+    },
+    {
       "id": "akashic",
       "on": true
     },
@@ -30,6 +34,10 @@
     },
     {
       "id": "feedback",
+      "on": true
+    },
+    {
+      "id": "moon",
       "on": true
     },
     {
@@ -105,6 +113,10 @@
         "to": "twin"
       },
       {
+        "q": "How should we deal with connections?",
+        "to": "relation"
+      },
+      {
         "q": "Which way should my career go?",
         "to": "kundali"
       },
@@ -119,6 +131,10 @@
       {
         "q": "My heart feels heavy. What will help?",
         "to": "healing"
+      },
+      {
+        "q": "I feel anxious and low. Can we talk?",
+        "to": "anxiety"
       },
       {
         "q": "I only have one or two questions.",
@@ -171,6 +187,17 @@
   "svc": {
     "menu": "",
     "title": "Every session, explained"
+  },
+  "care": {
+    "menu": "Counselling",
+    "title": "Counselling and self-love",
+    "text": "Some days you do not need a prediction. You need someone who listens.\nTalk about what feels heavy, in Hindi, English or Punjabi, and find the next small step.",
+    "note": "This is support and guidance, not medical treatment. If you feel unsafe or think about harming yourself, please call for help now. In India, Tele-MANAS is free, day and night: 14416. Anywhere else, call your local emergency number.",
+    "photo": {
+      "src": "/photos/ritashu-standing.webp",
+      "alt": "Ritashu standing in a beige outfit, smiling, one hand on a table",
+      "y": 50
+    }
   },
   "akashic": {
     "menu": "",
@@ -232,6 +259,11 @@
     "note": "Experiences differ from person to person. More on Instagram,",
     "items": [
       {
+        "t": "Feeling better",
+        "q": "Yes madam Accha lag raha\nKal se to 100times better\nPar aisa kyu ho raha tha\nI am actually very strong person",
+        "g": "Yes, I am feeling good. 100 times better than yesterday. But why was this happening? I am actually a very strong person."
+      },
+      {
         "t": "Long-time client",
         "q": "Thank u ma’am 🙏🥺 apse reading lene ke baad mere janme jaan ayi...itni long timese apse reading le rahi hu....apki readings bohot accurate hoti hai...and I trust u",
         "g": "I felt alive again after your reading. I have been coming to you for a long time, your readings are very accurate, and I trust you."
@@ -248,13 +280,42 @@
       },
       {
         "t": "Love",
-        "q": "Apke bracelet ne sachme mere lifeme new love laya hai 😊 ... Mai khush hu abhi bohot 😊 Thanks to you 😊",
-        "g": "Your bracelet really has brought new love into my life. I am very happy now."
+        "q": "Apke bracelet ne sachme mere lifeme new love laya hai 😊 ... se move on ho gayi mai puri tarah 😊 Mai khush hu abhi bohot 😊 Thanks to you 😊",
+        "g": "Your bracelet really has brought new love into my life. I have moved on completely. I am very happy now. Thanks to you."
       },
       {
         "t": "Tarot reading",
         "q": "You solved lot of my problems. My intuition was correct. Thank you ☺️ You are godsend",
         "g": ""
+      }
+    ]
+  },
+  "moon": {
+    "menu": "Moon",
+    "title": "Full moon and new moon energy",
+    "text": "The new moon is a time to begin. The full moon is a time to let go. This session shows you how to use that energy in your own life.",
+    "button": "Book this session",
+    "photo": {
+      "src": "",
+      "alt": "",
+      "y": 50
+    },
+    "items": [
+      {
+        "a": "Rituals.",
+        "b": "What to do on the night of the new moon or the full moon."
+      },
+      {
+        "a": "Manifestation techniques.",
+        "b": "How to set an intention and stay with it."
+      },
+      {
+        "a": "Affirmations.",
+        "b": "Words to repeat to yourself, day by day."
+      },
+      {
+        "a": "Guidance and advice.",
+        "b": "What this moon may be asking of you."
       }
     ]
   },
@@ -326,13 +387,18 @@
       "y": 50
     },
     "photo2": {
-      "src": "/photos/ritashu-with-puppy.webp",
-      "alt": "Ritashu smiling, cheek to cheek with a Pomeranian puppy",
+      "src": "/photos/ritashu-with-white-puppy.webp",
+      "alt": "Ritashu in glasses, holding a fluffy white puppy close",
       "y": 50
     },
     "photo3": {
-      "src": "/photos/pet-on-chair.webp",
-      "alt": "A Pomeranian as a tiny puppy on a chair",
+      "src": "/photos/pet-on-car.webp",
+      "alt": "A happy Pomeranian puppy in a red jacket, sitting on a car",
+      "y": 50
+    },
+    "photo4": {
+      "src": "/photos/pet-cat.webp",
+      "alt": "A fluffy white cat in a warm jacket, paws on the table",
       "y": 50
     }
   },
@@ -613,6 +679,21 @@
       "on": true
     },
     {
+      "id": "moon",
+      "group": "heal",
+      "art": "moon-cycle",
+      "name": "Full Moon and New Moon Energy",
+      "inr": 3333,
+      "usd": 80,
+      "time": "",
+      "about": "Rituals, manifestation techniques, affirmations and advice for the full moon and the new moon, so you can work with the energy of that time.",
+      "good": "new beginnings, wishes, letting something go",
+      "ready": "one thing you want to begin or let go",
+      "adult": false,
+      "birth": false,
+      "on": true
+    },
+    {
       "id": "meditation",
       "group": "heal",
       "art": "meditation",
@@ -639,6 +720,51 @@
       "good": "distance or tension between partners",
       "ready": "your question, in your own words",
       "adult": true,
+      "birth": false,
+      "on": true
+    },
+    {
+      "id": "anxiety",
+      "group": "care",
+      "art": "sun-and-clouds",
+      "name": "Counselling for Anxiety and Depression",
+      "inr": 5555,
+      "usd": 100,
+      "time": "",
+      "about": "A calm talk about what you are going through: worry, low days, thoughts that will not stop. Take your time, say it in your own words, and get guidance for everyday life. This is support alongside your doctor or therapist, not a replacement.",
+      "good": "worry, low mood, feeling alone",
+      "ready": "a quiet place where you can talk freely",
+      "adult": false,
+      "birth": false,
+      "on": true
+    },
+    {
+      "id": "relation",
+      "group": "care",
+      "art": "two-hearts",
+      "name": "Relationship Counselling",
+      "inr": 6666,
+      "usd": 150,
+      "time": "",
+      "about": "How should we deal with our connections? Talk about your partner, your family or a friendship: what is going wrong, what each of you needs, and how to handle it from here.",
+      "good": "arguments, distance, trust, saying what you feel",
+      "ready": "what happened, and what you hope for",
+      "adult": false,
+      "birth": false,
+      "on": true
+    },
+    {
+      "id": "selflove",
+      "group": "care",
+      "art": "heart-and-lotus",
+      "name": "Self-Love and Care Classes",
+      "inr": 4444,
+      "usd": 85,
+      "time": "",
+      "about": "Classes in being as kind to yourself as you are to others: self-worth, healthy limits, rest, and small habits of care for every day.",
+      "good": "low confidence, always putting others first, a fresh start",
+      "ready": "a notebook and a quiet corner",
+      "adult": false,
       "birth": false,
       "on": true
     },

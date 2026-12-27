@@ -23,6 +23,7 @@ export function Pets({ site, choose }: SectionProps) {
           <div className="oval"><Photo photo={pets.photo1} at="pets.photo1" /></div>
           <div className="oval"><Photo photo={pets.photo2} at="pets.photo2" /></div>
           <div className="oval"><Photo photo={pets.photo3} at="pets.photo3" /></div>
+          <div className="oval"><Photo photo={pets.photo4} at="pets.photo4" /></div>
         </div>
       </div>
     </section>

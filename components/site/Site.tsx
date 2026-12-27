@@ -10,9 +10,11 @@ import { Need } from './sections/Need';
 import { Year } from './sections/Year';
 import { Tarot } from './sections/Tarot';
 import { Sessions } from './sections/Sessions';
+import { Care } from './sections/Care';
 import { Akashic } from './sections/Akashic';
 import { Chakras } from './sections/Chakras';
 import { Feedback } from './sections/Feedback';
+import { Moon } from './sections/Moon';
 import { About } from './sections/About';
 import { Videos } from './sections/Videos';
 import { Pets } from './sections/Pets';
@@ -34,8 +36,8 @@ export type SectionProps = {
 
 // A new section needs a line here, a place in content/site.json, a type in lib/content.ts and an editor in components/admin/sections.tsx.
 const SECTIONS: Record<SectionId, ComponentType<SectionProps>> = {
-  need: Need, year: Year, tarot: Tarot, svc: Sessions, akashic: Akashic, chakra: Chakras, feedback: Feedback,
-  about: About, watch: Videos, pets: Pets, steps: Steps, questions: Questions, book: Booking,
+  need: Need, year: Year, tarot: Tarot, svc: Sessions, care: Care, akashic: Akashic, chakra: Chakras, feedback: Feedback,
+  moon: Moon, about: About, watch: Videos, pets: Pets, steps: Steps, questions: Questions, book: Booking,
 };
 
 /** The whole website. The admin shows the same component as its live preview. */

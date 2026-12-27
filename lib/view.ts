@@ -6,7 +6,8 @@ export type Shown = Session & { price: string; label: string };
 export type Place = { id: SectionId; bg: string; from: string; curve: boolean };
 
 export const GROUP_NAMES: [Group, string][] = [
-  ['tarot', 'Tarot'], ['year', 'prediction'], ['read', 'Readings'], ['chart', 'Charts'], ['heal', 'Healing and energy'], ['pets', 'Pets'],
+  ['tarot', 'Tarot'], ['year', 'prediction'], ['read', 'Readings'], ['chart', 'Charts'], ['heal', 'Healing and energy'],
+  ['care', 'Counselling and self-love'], ['pets', 'Pets'],
 ];
 export const groupName = (group: Group, year: string) => (group === 'year' ? year + ' prediction' : GROUP_NAMES.find(([id]) => id === group)![1]);
 
@@ -24,7 +25,7 @@ export function label(s: Session, year: string): string {
 }
 
 const ROSE = '#8E1049', WHITE = '#FFFFFF', BLUSH = '#FDEFF4', PETS = '#F9CEDD';
-const DARK: SectionId[] = ['year', 'akashic', 'chakra', 'book'];
+const DARK: SectionId[] = ['year', 'akashic', 'chakra', 'moon', 'book'];
 
 /** Light sections take turns in white and blush. A rose section opens with a curve in the colour above it. */
 export function layout(order: Content['order']): Place[] {
@@ -47,6 +48,10 @@ export function layout(order: Content['order']): Place[] {
 }
 
 export const paragraphs = (text: string) => text.split('\n').filter((line) => line.trim());
+
+/** Cuts a text at its phone numbers, so each number can be pressed to call it. Every second piece is a number. */
+export const withNumbers = (text: string) => text.split(/(\+?\d[\d-]+\d)/);
+
 const filled = <T,>(items: T[], key: keyof T) => items.filter((it) => String(it[key]).trim());
 
 export function buildSite(c: Content) {
@@ -64,6 +69,7 @@ export function buildSite(c: Content) {
       ...c,
       facts: { ...c.facts, items: filled(c.facts.items, 'a') },
       feedback: { ...c.feedback, items: filled(c.feedback.items, 'q') },
+      moon: { ...c.moon, items: filled(c.moon.items, 'a') },
       watch: { ...c.watch, items: filled(c.watch.items, 't') },
       steps: { ...c.steps, items: filled(c.steps.items, 'a') },
       questions: { ...c.questions, items: filled(c.questions.items, 'q') },
@@ -76,7 +82,9 @@ export function buildSite(c: Content) {
     asks: filled(c.need.items, 'q').flatMap((a) => (byId(a.to) ? [{ q: a.q, session: byId(a.to)! }] : [])),
     tarot: inGroup('tarot'),
     plans: inGroup('year'),
-    others: sessions.filter((s) => s.group !== 'tarot' && s.group !== 'year'),
+    care: inGroup('care'),
+    /** "Every session, explained". Counselling has its own section with a photo, and joins this list when that section is off. */
+    others: sessions.filter((s) => s.group !== 'tarot' && s.group !== 'year' && !(s.group === 'care' && on('care'))),
     pet: inGroup('pets')[0],
     groups: GROUP_NAMES.map(([id]) => ({ id, name: groupName(id, year), items: inGroup(id) })).filter((g) => g.items.length),
     servicesHref: on('tarot') ? '#s-tarot' : '#s-svc',

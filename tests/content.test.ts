@@ -1,8 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { clean, link, merge, ORIGINAL, problem, type Content, type Saved, type Session } from '../lib/content.ts';
+import { existsSync } from 'node:fs';
+import { CARDS, clean, link, merge, ORIGINAL, problem, type Content, type Saved, type Session } from '../lib/content.ts';
 import { changeYear, countChanges, getAt, setAt } from '../lib/draft.ts';
-import { buildSite, layout, money } from '../lib/view.ts';
+import { buildSite, layout, money, withNumbers } from '../lib/view.ts';
 import { checkForm, replyLink, when, whenInIndia, whatsappMessage, type Booking, type BookingForm } from '../lib/booking.ts';
 
 const saved = (parts: Partial<Content>): Saved => Object.fromEntries(Object.entries(parts).map(([k, now]) => [k, { now, at: 1 }]));
@@ -26,9 +27,39 @@ test('a session that is switched off leaves every part of the page', () => {
   assert.equal(site.lowest, '₹2,555 / $80');
 });
 
+test('every picture of the original content is in the public folder', () => {
+  const missing = (paths: string[]) => paths.filter((p) => !existsSync(new URL('../public' + p, import.meta.url)));
+  assert.deepEqual(missing(JSON.stringify(ORIGINAL).match(/\/photos\/[\w.-]+/g)!), []);
+  assert.deepEqual(missing(CARDS.map(([name]) => `/cards/${name}.svg`)), []);
+  assert.deepEqual(ORIGINAL.sessions.filter((s) => !CARDS.some(([name]) => name === s.art)), []);
+});
+
+test('every quick question leads to a session', () => {
+  assert.equal(buildSite(ORIGINAL).asks.length, ORIGINAL.need.items.length);
+});
+
+test('counselling has its own section, and joins the list of all sessions when that section is off', () => {
+  const site = buildSite(ORIGINAL);
+  assert.deepEqual(site.care.map((s) => s.name + ', ' + s.price), [
+    'Counselling for Anxiety and Depression, ₹5,555 / $100', 'Relationship Counselling, ₹6,666 / $150', 'Self-Love and Care Classes, ₹4,444 / $85',
+  ]);
+  assert.ok(!site.others.some((s) => s.group === 'care'));
+  const off = buildSite({ ...ORIGINAL, order: ORIGINAL.order.map((o) => (o.id === 'care' ? { ...o, on: false } : o)) });
+  assert.deepEqual(off.others.filter((s) => s.group === 'care').map((s) => s.id), ['anxiety', 'relation', 'selflove']);
+  for (const s of [site, off]) assert.equal(s.groups.find((g) => g.id === 'care')!.items.length, 3); // the booking form always has them
+});
+
+test('a number in the note about help can be pressed, and no word gets lost', () => {
+  const numbers = (text: string) => withNumbers(text).filter((_, i) => i % 2);
+  const text = 'Open 24/7 for 18+: 14416 or 1-800-891-4416.';
+  assert.deepEqual(numbers(text), ['14416', '1-800-891-4416']);
+  assert.equal(withNumbers(text).join(''), text);
+  assert.deepEqual(numbers(ORIGINAL.care.note), ['14416']);
+});
+
 test('light sections take turns, and a curve leads into each rose block', () => {
   const places = layout(ORIGINAL.order);
-  assert.deepEqual(places.filter((p) => p.curve).map((p) => p.id), ['year', 'akashic', 'book']);
+  assert.deepEqual(places.filter((p) => p.curve).map((p) => p.id), ['year', 'akashic', 'moon', 'book']);
   assert.equal(places.find((p) => p.id === 'tarot')!.bg, '#FDEFF4');
   assert.equal(places.find((p) => p.id === 'svc')!.bg, '#FFFFFF');
 });
@@ -46,6 +77,12 @@ test('something added to the code later also reaches content that was saved befo
   const ids = merge(saved({ order })).order.map((o) => o.id);
   assert.equal(ids.length, ORIGINAL.order.length);
   assert.equal(ids.indexOf('pets'), ids.indexOf('watch') + 1);
+  const { photo4, ...pets } = ORIGINAL.pets; // saved when there were three photos
+  assert.deepEqual(merge(saved({ pets: pets as Content['pets'] })).pets.photo4, photo4);
+});
+
+test('a photo added to the moon section is kept', () => {
+  assert.equal(clean('moon', { ...ORIGINAL.moon, photo: { src: '/uploads/a-1.webp', alt: 'Ritashu under the full moon', y: 30 } }).photo.src, '/uploads/a-1.webp');
 });
 
 test('values that do not belong are not saved', () => {

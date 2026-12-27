@@ -7,9 +7,10 @@ import { Area, Choose, Go, Link, List, Phone, PhotoBox, Text, Toggle, useEditor,
 
 type Item<K extends 'need' | 'feedback' | 'watch' | 'questions'> = Content[K]['items'][number];
 const PARAGRAPHS = 'Press Enter to start a new paragraph.';
+const NO_MOON_PHOTO = 'Two moon cards are shown until you add a photo here.';
 const Menu = ({ part }: { part: SectionId }) => <Text at={part + '.menu'} label="Name in the menu" help="Leave empty to keep it out of the menu." />;
 
-function Pairs({ part, label: title, add, first, second }: { part: 'facts' | 'year' | 'chakra' | 'steps'; label: string; add: string; first: string; second: string }) {
+function Pairs({ part, label: title, add, first, second }: { part: 'facts' | 'year' | 'chakra' | 'moon' | 'steps'; label: string; add: string; first: string; second: string }) {
   return (
     <List<Pair> at={part + '.items'} label={title} add={add} name={(it) => it.a} small={(it) => it.b}>
       {(at) => <><Text at={at + '.a'} label={first} /><Area at={at + '.b'} label={second} /></>}
@@ -62,6 +63,16 @@ export const EDITORS: Record<Exclude<keyof Content, 'order' | 'sessions' | 'cont
     </>
   ),
   svc: () => <><Text at="svc.title" label="Title" /><Go to="sessions">Change sessions and prices</Go><Menu part="svc" /></>,
+  care: () => (
+    <>
+      <Text at="care.title" label="Title" />
+      <Area at="care.text" label="Text" help={PARAGRAPHS} />
+      <PhotoBox at="care.photo" label="Photo" />
+      <Go to="sessions">Change counselling sessions and prices</Go>
+      <Area at="care.note" label="Where to get help in an emergency" help="Please keep this line. It is there for someone who is not safe. Visitors can press the number to call it." />
+      <Menu part="care" />
+    </>
+  ),
   akashic: () => (
     <>
       <Text at="akashic.title" label="Title" />
@@ -99,6 +110,17 @@ export const EDITORS: Record<Exclude<keyof Content, 'order' | 'sessions' | 'cont
       <Area at="feedback.text" label="Text" />
       <Text at="feedback.note" label="Note under the messages" />
       <Menu part="feedback" />
+    </>
+  ),
+  moon: () => (
+    <>
+      <Text at="moon.title" label="Title" />
+      <Area at="moon.text" label="Text" help={PARAGRAPHS} />
+      <PhotoBox at="moon.photo" label="Photo" empty={NO_MOON_PHOTO} />
+      <Pairs part="moon" label="What it covers" add="Add a line" first="Bold words" second="Text" />
+      <Text at="moon.button" label="Button" />
+      <Go to="session" id="moon">Change the price</Go>
+      <Menu part="moon" />
     </>
   ),
   about: () => (
@@ -140,6 +162,7 @@ export const EDITORS: Record<Exclude<keyof Content, 'order' | 'sessions' | 'cont
       <PhotoBox at="pets.photo1" label="Left photo" />
       <PhotoBox at="pets.photo2" label="Middle photo" />
       <PhotoBox at="pets.photo3" label="Right photo" />
+      <PhotoBox at="pets.photo4" label="Lower photo" />
       <Go to="session" id="pet">Change the price</Go>
       <Menu part="pets" />
     </>
@@ -176,14 +199,17 @@ export function Photos() {
     <>
       <PhotoBox at="hero.photo" label="Top of the page" />
       <PhotoBox at="tarot.photo" label="Tarot reading" />
+      <PhotoBox at="care.photo" label="Counselling and self-love" />
       <PhotoBox at="akashic.photo" label="Akashic records" />
       <PhotoBox at="chakra.photo" label="Seven chakras" />
+      <PhotoBox at="moon.photo" label="Full moon and new moon" empty={NO_MOON_PHOTO} />
       <PhotoBox at="about.photo1" label="About Ritashu, large" />
       <PhotoBox at="about.photo2" label="About Ritashu, left" />
       <PhotoBox at="about.photo3" label="About Ritashu, right" />
       <PhotoBox at="pets.photo1" label="Pets, left" />
       <PhotoBox at="pets.photo2" label="Pets, middle" />
       <PhotoBox at="pets.photo3" label="Pets, right" />
+      <PhotoBox at="pets.photo4" label="Pets, lower" />
     </>
   );
 }

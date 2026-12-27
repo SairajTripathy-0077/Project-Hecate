@@ -3,7 +3,7 @@ import file from '../content/site.json' with { type: 'json' };
 
 export type Photo = { src: string; alt: string; y: number };
 export type Pair = { a: string; b: string };
-export type Group = 'tarot' | 'year' | 'read' | 'chart' | 'heal' | 'pets';
+export type Group = 'tarot' | 'year' | 'read' | 'chart' | 'heal' | 'care' | 'pets';
 export type Session = {
   id: string;
   group: Group;
@@ -19,7 +19,7 @@ export type Session = {
   birth: boolean;
   on: boolean;
 };
-export type SectionId = 'need' | 'year' | 'tarot' | 'svc' | 'akashic' | 'chakra' | 'feedback' | 'about' | 'watch' | 'pets' | 'steps' | 'questions' | 'book';
+export type SectionId = 'need' | 'year' | 'tarot' | 'svc' | 'care' | 'akashic' | 'chakra' | 'feedback' | 'moon' | 'about' | 'watch' | 'pets' | 'steps' | 'questions' | 'book';
 
 export type Content = {
   site: { short: string; book: string };
@@ -31,12 +31,15 @@ export type Content = {
   year: { menu: string; year: string; title: string; text: string; items: Pair[] };
   tarot: { menu: string; title: string; text: string; photo: Photo };
   svc: { menu: string; title: string };
+  care: { menu: string; title: string; text: string; note: string; photo: Photo };
   akashic: { menu: string; title: string; text: string; button: string; photo: Photo };
   chakra: { menu: string; title: string; text: string; button: string; photo: Photo; dots: boolean; items: Pair[] };
   feedback: { menu: string; title: string; text: string; note: string; items: { t: string; q: string; g: string }[] };
+  /** Without a photo (an empty src) the section shows the drawn moon cards */
+  moon: { menu: string; title: string; text: string; button: string; photo: Photo; items: Pair[] };
   about: { menu: string; title: string; text: string; photo1: Photo; photo2: Photo; photo3: Photo };
   watch: { menu: string; title: string; text: string; facts: string; button: string; items: { url: string; t: string; s: string; len: string; views: string }[] };
-  pets: { menu: string; title: string; text: string; button: string; photo1: Photo; photo2: Photo; photo3: Photo };
+  pets: { menu: string; title: string; text: string; button: string; photo1: Photo; photo2: Photo; photo3: Photo; photo4: Photo };
   steps: { menu: string; title: string; items: Pair[] };
   questions: { menu: string; title: string; items: { q: string; a: string }[] };
   book: { menu: string; title: string; text: string };
@@ -68,6 +71,7 @@ export const BLANK: Record<string, object> = {
   'year.items': { a: '', b: '' },
   'chakra.items': { a: '', b: '' },
   'feedback.items': { t: '', q: '', g: '' },
+  'moon.items': { a: '', b: '' },
   'watch.items': { url: '', t: '', s: '', len: '', views: '' },
   'steps.items': { a: '', b: '' },
   'questions.items': { q: '', a: '' },
@@ -79,7 +83,8 @@ export const CARDS: [string, string][] = [
   ['new-moon', 'New moon'], ['half-moon', 'Half moon'], ['growing-moon', 'Growing moon'], ['full-moon', 'Full moon'],
   ['angel-wings', 'Angel wings'], ['twin-flames', 'Twin flames'], ['open-book', 'Open book'], ['birth-chart', 'Birth chart'],
   ['numbers', 'Numbers'], ['pink-candle', 'Pink candle'], ['black-candle', 'Black candle'], ['meditation', 'Meditation'],
-  ['rising-energy', 'Rising energy'], ['paw', 'Paw'],
+  ['rising-energy', 'Rising energy'], ['moon-cycle', 'Moon cycle'], ['sun-and-clouds', 'Sun and clouds'], ['two-hearts', 'Two hearts'],
+  ['heart-and-lotus', 'Heart and lotus'], ['paw', 'Paw'],
 ];
 
 // ---- what admin saved, kept apart from the original
@@ -122,7 +127,7 @@ export function clean<K extends Part>(part: K, value: unknown): Content[K] {
 }
 
 const LINKS = ['url', 'instagram', 'youtube', 'page', 'facebook'];
-const GROUPS = ['tarot', 'year', 'read', 'chart', 'heal', 'pets'];
+const GROUPS = ['tarot', 'year', 'read', 'chart', 'heal', 'care', 'pets'];
 
 function fit(shape: unknown, value: unknown, path: string): unknown {
   const key = path.slice(path.lastIndexOf('.') + 1);
