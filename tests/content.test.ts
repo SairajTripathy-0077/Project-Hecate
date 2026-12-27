@@ -14,9 +14,9 @@ test('the original content already has the right shape', () => {
 });
 
 test('prices are written in the Indian way, and an empty price says so', () => {
-  assert.equal(money({ inr: 111111, usd: 1200 }), '₹1,11,111 / $1,200');
-  assert.equal(money({ inr: 999, usd: '' }), '₹999');
-  assert.equal(money({ inr: '', usd: '' }), 'Price on WhatsApp');
+  assert.equal(money({ inr: 111111, usd: 1200 }, ORIGINAL), '₹1,11,111 / $1,200');
+  assert.equal(money({ inr: 999, usd: '' }, ORIGINAL), '₹999');
+  assert.equal(money({ inr: '', usd: '' }, ORIGINAL), 'Price on WhatsApp');
 });
 
 test('a session that is switched off leaves every part of the page', () => {
@@ -149,7 +149,7 @@ test('visitors abroad also see the time in India', () => {
 });
 
 test('the WhatsApp message leaves out what was not filled in', () => {
-  const text = whatsappMessage(form, 'Tarot, 30 minutes', '₹6,666 / $130');
+  const text = whatsappMessage('Namaste', form, 'Tarot, 30 minutes', '₹6,666 / $130');
   assert.ok(text.includes('Session: Tarot, 30 minutes (₹6,666 / $130)'));
   assert.ok(!text.includes('Birth details') && !text.includes('My question'));
   assert.ok(replyLink({ ...form, id: '1', session: 'Healing', price: '', status: 'New' } as Booking).startsWith('https://wa.me/919876543210?text=Namaste%20Asha%2C'));

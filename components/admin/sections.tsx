@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
-import type { Content, Pair, SectionId } from '@/lib/content';
+import type { Content, Page, Pair, SectionId } from '@/lib/content';
 import { label } from '@/lib/view';
-import { Area, Choose, Go, Link, List, Phone, PhotoBox, Text, Toggle, useEditor, Year } from './editor';
+import { Address, Area, Choose, Go, Link, List, Phone, PhotoBox, Several, Text, Toggle, useEditor, Year } from './editor';
 
 // Which boxes each part of the website has in the admin. A new section on the website needs an entry here.
 
@@ -9,7 +9,7 @@ type Item<K extends 'need' | 'feedback' | 'watch' | 'questions'> = Content[K]['i
 const PARAGRAPHS = 'Press Enter to start a new paragraph.';
 const Menu = ({ part }: { part: SectionId }) => <Text at={part + '.menu'} label="Name in the menu" help="Leave empty to keep it out of the menu." />;
 
-function Pairs({ part, label: title, add, first, second }: { part: 'facts' | 'year' | 'chakra' | 'moon' | 'steps'; label: string; add: string; first: string; second: string }) {
+function Pairs({ part, label: title, add, first, second }: { part: 'facts' | 'year' | 'chakra' | 'moon' | 'steps' | 'privacy'; label: string; add: string; first: string; second: string }) {
   return (
     <List<Pair> at={part + '.items'} label={title} add={add} name={(it) => it.a} small={(it) => it.b}>
       {(at) => <><Text at={at + '.a'} label={first} /><Area at={at + '.b'} label={second} /></>}
@@ -17,9 +17,14 @@ function Pairs({ part, label: title, add, first, second }: { part: 'facts' | 'ye
   );
 }
 
-function Asks() {
+/** Every session with its full name, for a box that chooses from them */
+function useSessions() {
   const { draft } = useEditor();
-  const sessions = draft.sessions.map((s): [string, string] => [s.id, label(s, draft.year.year)]);
+  return draft.sessions.map((s): [string, string] => [s.id, label(s, draft)]);
+}
+
+function Asks() {
+  const sessions = useSessions();
   return (
     <List<Item<'need'>> at="need.items" label="Questions" add="Add a question" name={(it) => it.q} small={(it) => sessions.find(([id]) => id === it.to)?.[1] ?? 'Choose a session'}>
       {(at) => <><Text at={at + '.q'} label="Question" /><Choose at={at + '.to'} label="Session it leads to" options={sessions} /></>}
@@ -27,7 +32,57 @@ function Asks() {
   );
 }
 
-export const EDITORS: Record<Exclude<keyof Content, 'order' | 'sessions' | 'contact'>, () => ReactNode> = {
+function ServicePages() {
+  const sessions = useSessions();
+  return (
+    <>
+      <p className="a-help">Each service has a page of its own, so that people can find it on Google. Prices come from the price list.</p>
+      <List<Page> at="pages" label="Service pages" add="Add a page" name={(it) => it.name || 'New page'} small={(it) => (it.on ? '/' + it.id : 'Hidden from the website')}>
+        {(at) => (
+          <>
+            <Toggle at={at + '.on'} label="Show on the website" />
+            <Text at={at + '.name'} label="Name" help="Shown in the list at the bottom of the website." />
+            <Address at={at + '.id'} label="Address" hint="love-reading" help="The end of the web address. Keep it once the page is online, because Google and shared links use it." />
+            <Text at={at + '.title'} label="Title" help="Also the title on Google. Up to about 50 letters fit there." />
+            <Area at={at + '.text'} label="Text on Google" help="One or two sentences, up to about 155 letters." />
+            <Text at={at + '.hindi'} label="Hindi line" />
+            <Area at={at + '.about'} label="Text" help={PARAGRAPHS} />
+            <Area at={at + '.asks'} label="Questions people bring" help="One question on each line." />
+            <Several at={at + '.with'} label="Sessions on this page" options={sessions} />
+            <PhotoBox at={at + '.photo'} label="Photo" />
+          </>
+        )}
+      </List>
+    </>
+  );
+}
+
+const FORM: Record<keyof Content['form'], string> = {
+  name: 'Name', phone: 'Phone', session: 'Session', choose: 'Before a session is chosen', missing: 'When no session was chosen', birth: 'Birth details', birthHint: 'Example of birth details',
+  date: 'Date', time: 'Time', lang: 'Language', langs: 'Languages to choose from, with commas', note: 'Question', adult: 'Age', button: 'Button', privacy: 'Line about privacy',
+  ready: 'When the message is ready', open: 'Button that opens WhatsApp', first: 'First line of the WhatsApp message',
+};
+const WORDS: Record<keyof Content['words'], string> = {
+  chat: 'WhatsApp button', services: 'Services button, on phones', now: 'Button to book now', book: 'Button on tarot cards and yearly plans', bookThis: 'Button under a session',
+  good: 'Before what a session is good for', ready: 'Before what to keep ready', noPrice: 'When a session has no price', swipe: 'Under the tarot cards, on phones',
+  english: 'Before feedback in English', views: 'After the number of views', reel: 'On an Instagram reel', privacy: 'Link to the privacy page',
+  tarot: 'Tarot sessions', year: 'Yearly prediction, after the year', read: 'Group: readings', chart: 'Group: charts', heal: 'Group: healing', care: 'Group: counselling', pets: 'Group: pets',
+  all: 'Filter: all sessions', healTab: 'Filter: healing', careTab: 'Filter: counselling',
+  prices: 'Service pages: title above the prices', asks: 'Service pages: title above the questions', ask: 'Service pages: WhatsApp button', more: 'Above the list of service pages',
+  lostTitle: 'Page not found: title', lostText: 'Page not found: text', lostButton: 'Page not found: button',
+};
+
+/** Many small texts of one kind */
+function Words<K extends 'form' | 'words'>({ part, names }: { part: K; names: Record<keyof Content[K], string> }) {
+  return (
+    <>
+      <p className="a-help">A box left empty gets its first words back.</p>
+      {Object.entries<string>(names).map(([key, name]) => <Text key={key} at={`${part}.${key}`} label={name} />)}
+    </>
+  );
+}
+
+export const EDITORS: Record<Exclude<keyof Content, 'order' | 'sessions' | 'contact' | 'form'>, () => ReactNode> = {
   site: () => <><Text at="site.short" label="Name in the top bar" /><Text at="site.book" label="Booking button" /></>,
   hero: () => (
     <>
@@ -188,8 +243,29 @@ export const EDITORS: Record<Exclude<keyof Content, 'order' | 'sessions' | 'cont
       <Menu part="questions" />
     </>
   ),
-  book: () => <><Text at="book.title" label="Title" /><Area at="book.text" label="Text" /><Go to="contact">Change the WhatsApp number</Go></>,
-  footer: () => <Area at="footer.text" label="Text" />,
+  book: () => (
+    <>
+      <Text at="book.title" label="Title" />
+      <Area at="book.text" label="Text" />
+      <Go to="contact">Change the WhatsApp number</Go>
+      <Menu part="book" />
+      <h2 className="a-h2">Words in the form</h2>
+      <Words part="form" names={FORM} />
+    </>
+  ),
+  footer: () => <><Area at="footer.text" label="Text" /><Go to="section" id="pages">Change the service pages</Go></>,
+  words: () => <Words part="words" names={WORDS} />,
+  pages: ServicePages,
+  privacy: () => <><Text at="privacy.title" label="Title" /><Pairs part="privacy" label="Text" add="Add a part" first="Title" second="Text" /></>,
+  seo: () => (
+    <>
+      <p className="a-help">This is what Google and a shared link show for the main page. Google can take a few days or weeks to show a change.</p>
+      <Text at="seo.title" label="Title on Google" help="Up to about 60 letters fit." />
+      <Area at="seo.text" label="Text on Google" help="One or two sentences, up to about 155 letters." />
+      <Area at="seo.keywords" label="Search words" help="With commas between them. Google does not use this list, some smaller search engines do. The words in your pages count the most." />
+      <Go to="section" id="pages">Change the service pages</Go>
+    </>
+  ),
 };
 
 export function Contact() {
@@ -221,6 +297,7 @@ export function Photos() {
       <PhotoBox at="pets.photo2" label="Pets, middle" />
       <PhotoBox at="pets.photo3" label="Pets, right" />
       <PhotoBox at="pets.photo4" label="Pets, lower" />
+      <Go to="section" id="pages">Photos on the service pages</Go>
     </>
   );
 }

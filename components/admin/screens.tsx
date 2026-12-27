@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { replyLink, STATUSES, when, whenInIndia, type Booking } from '@/lib/booking';
-import { BLANK, ORIGINAL, type Content, type Group, type Session } from '@/lib/content';
+import { BLANK, GROUPS, ORIGINAL, type Content, type Session } from '@/lib/content';
 import { partName } from '@/lib/draft';
-import { GROUP_NAMES, groupName, money } from '@/lib/view';
+import { groupName, money } from '@/lib/view';
 import { Icon, type IconName } from '../Icon';
 import { CardArt } from '../site/Art';
 import { Area, CardPicker, Pills, Price, Switch, Text, Toggle, useEditor } from './editor';
@@ -26,6 +26,8 @@ export function Home({ bookings }: { bookings: Bookings }) {
     ['Change words on the page', 'words', () => go('page')],
     ['Edit questions and answers', 'ask', () => go('section', 'questions')],
     ['Change phone or links', 'contact', () => go('contact')],
+    ['Edit the service pages', 'page', () => go('section', 'pages')],
+    ['Change what Google shows', 'eye', () => go('section', 'seo')],
   ];
   return (
     <>
@@ -42,7 +44,7 @@ export function Home({ bookings }: { bookings: Bookings }) {
 // ---- Bookings
 
 const EXAMPLE: Booking = {
-  id: '', name: 'Example request', phone: '', session: 'Tarot, 30 minutes', price: money(ORIGINAL.sessions[1]), date: '2027-01-02', time: '18:30',
+  id: '', name: 'Example request', phone: '', session: 'Tarot, 30 minutes', price: money(ORIGINAL.sessions[1], ORIGINAL), date: '2027-01-02', time: '18:30',
   zone: '', lang: 'Hindi', birth: '', note: 'Should I change my job this year?', status: 'New',
 };
 
@@ -89,7 +91,7 @@ function Request({ booking: b, bookings }: { booking: Booking; bookings?: Bookin
 
 export function Sessions() {
   const { draft, put, change, go, look } = useEditor();
-  const shelves = GROUP_NAMES.map(([group]) => ({ group, items: draft.sessions.map((s, i) => ({ s, i })).filter(({ s }) => s.group === group) })).filter((g) => g.items.length);
+  const shelves = GROUPS.map((group) => ({ group, items: draft.sessions.map((s, i) => ({ s, i })).filter(({ s }) => s.group === group) })).filter((g) => g.items.length);
   const add = () => {
     const id = 'n' + Date.now().toString(36);
     change((c) => ({ ...c, sessions: [...c.sessions, { ...(BLANK.sessions as Session), id }] }));
@@ -97,10 +99,10 @@ export function Sessions() {
   };
   return (
     <>
-      <p className="a-intro">Change a price once and it changes everywhere on the website. Leave both prices empty to show “Price on WhatsApp”.</p>
+      <p className="a-intro">Change a price once and it changes everywhere on the website. Leave both prices empty to show “{draft.words.noPrice}”.</p>
       {shelves.map(({ group, items }) => (
         <section key={group} className="a-shelf">
-          <h2 className="a-h2">{groupName(group, draft.year.year)}</h2>
+          <h2 className="a-h2">{groupName(group, draft)}</h2>
           {items.map(({ s, i }) => {
             const name = s.name || 'New session', show = () => look(`[data-svc="${s.id}"]`);
             return (
@@ -130,7 +132,7 @@ export function SessionEditor({ id, back }: { id: string; back: () => void }) {
   // moving up or down stays inside its own group
   const mates = draft.sessions.flatMap((x, n) => (x.group === s.group ? [n] : [])), here = mates.indexOf(i);
   const swap = (j: number) => change((c) => ({ ...c, sessions: c.sessions.map((x, n) => (n === i ? c.sessions[j] : n === j ? c.sessions[i] : x)) }));
-  const groups = GROUP_NAMES.map(([g, name]): [Group, string] => [g, g === 'year' ? draft.year.year : name]);
+  const groups = GROUPS.map((g): [string, string] => [g, groupName(g, draft)]);
   return (
     <>
       <Toggle at={at + '.on'} label="Show on the website" />
@@ -180,6 +182,13 @@ export function PageParts() {
         {row('facts', facts.items.map((f) => f.a).join(', '), facts.on, { flip: () => change((c) => ({ ...c, facts: { ...c.facts, on: !c.facts.on } })) })}
         {order.map((o, i) => row(o.id, draft[o.id].title, o.on, { i, flip: o.id === 'book' ? undefined : () => setOn(i) }))}
         {row('footer', draft.footer.text)}
+      </div>
+      <h2 className="a-h2 a-others">Other pages and words</h2>
+      <div className="a-parts">
+        {row('pages', draft.pages.filter((p) => p.on).map((p) => p.name).join(', '))}
+        {row('seo', draft.seo.title)}
+        {row('words', [draft.words.now, draft.words.bookThis, draft.words.good].join(', '))}
+        {row('privacy', draft.privacy.items.map((it) => it.a).join(', '))}
       </div>
       <button type="button" className="a-link a-original" onClick={() => { change((): Content => ORIGINAL); say('Everything is back to the original. Update the website to keep it, or press Undo.'); }}><Icon name="undo" size={18} width={1.8} />Put everything back to the original</button>
     </>

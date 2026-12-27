@@ -1,7 +1,7 @@
 import type { SectionProps } from '../Site';
 import { Ornament } from '../Art';
 
-export function Steps({ site, bg }: SectionProps) {
+export function Steps({ site, bg }: Pick<SectionProps, 'site' | 'bg'>) {
   const { steps } = site.c;
   return (
     <section style={{ background: bg }}>

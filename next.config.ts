@@ -1,10 +1,10 @@
 import type { NextConfig } from 'next';
 
-// The address of the website. Vercel sets this by itself while building, so there is nothing to fill in.
-const address = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+// The address search engines and shared links get. It must be the main domain in Vercel, the one the others lead to.
+const ADDRESS = 'https://www.thehighpriestess.in';
 
 const config: NextConfig = {
-  env: { SITE_URL: address ? 'https://' + address : 'http://localhost:3000' },
+  env: { SITE_URL: process.env.VERCEL ? ADDRESS : 'http://localhost:3000' },
   // photos from the admin arrive through a server action
   experimental: { serverActions: { bodySizeLimit: '3mb' } },
   // lets you open the practice website on your phone, over the same Wi-Fi

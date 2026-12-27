@@ -1,7 +1,6 @@
 // A booking request: what the form sends, the WhatsApp message it writes, and what the admin keeps.
 import { digits } from './content.ts';
 
-export const LANGUAGES = ['Hindi', 'English', 'Punjabi'];
 export const STATUSES = ['New', 'Confirmed', 'Done'] as const;
 export type Status = (typeof STATUSES)[number];
 
@@ -57,15 +56,16 @@ export function whenInIndia({ date, time, zone }: Time): string {
   }
 }
 
-export function whatsappMessage(form: BookingForm, label: string, price: string): string {
+/** "first" is the line it opens with */
+export function whatsappMessage(first: string, form: BookingForm, label: string, price: string): string {
   return [
-    'Namaste Ritashu, I would like to book a session.',
+    first,
     'Name: ' + form.name,
     'Phone: ' + form.phone,
     `Session: ${label} (${price})`,
     'When: ' + when(form),
     whenInIndia(form) && 'In India: ' + whenInIndia(form),
-    'Language: ' + form.lang,
+    form.lang && 'Language: ' + form.lang,
     form.birth && 'Birth details: ' + form.birth,
     form.note && 'My question: ' + form.note,
   ].filter(Boolean).join('\n');
@@ -85,9 +85,9 @@ export function checkForm(input: unknown): BookingForm | null {
   const text = (key: string, max: number) => (typeof given[key] === 'string' ? (given[key] as string).trim().slice(0, max) : '');
   const form: BookingForm = {
     session: text('session', 40), name: text('name', 100), phone: text('phone', 24), birth: text('birth', 200),
-    date: text('date', 10), time: text('time', 5), zone: text('zone', 60), lang: text('lang', 20), note: text('note', 1500), website: text('website', 100),
+    date: text('date', 10), time: text('time', 5), zone: text('zone', 60), lang: text('lang', 40), note: text('note', 1500), website: text('website', 100),
   };
   const good = form.name && digits(form.phone).length >= 8 && /^\d{4}-\d\d-\d\d$/.test(form.date) && /^(\d\d:\d\d)?$/.test(form.time);
   if (!good || form.website) return null;
-  return { ...form, zone: /^[\w/+-]*$/.test(form.zone) ? form.zone : '', lang: LANGUAGES.includes(form.lang) ? form.lang : LANGUAGES[0] };
+  return { ...form, zone: /^[\w/+-]*$/.test(form.zone) ? form.zone : '' };
 }

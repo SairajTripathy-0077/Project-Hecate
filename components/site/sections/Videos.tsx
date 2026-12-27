@@ -3,7 +3,7 @@ import { Icon } from '../../Icon';
 import { Art, Ornament } from '../Art';
 
 export function Videos({ site, bg }: SectionProps) {
-  const { watch, contact } = site.c;
+  const { watch, contact, words } = site.c;
   return (
     <section style={{ background: bg }}>
       <div className="wrap">
@@ -21,7 +21,7 @@ export function Videos({ site, bg }: SectionProps) {
               </span>
               <span className="video-title">{v.t}</span>
               <span className="video-line">{v.s}</span>
-              {v.views && <span className="video-views">{v.views} views</span>}
+              {v.views && <span className="video-views">{v.views} {words.views}</span>}
             </a>
           ))}
         </div>
@@ -37,7 +37,7 @@ export function Videos({ site, bg }: SectionProps) {
                     {r.tag && <span className="reel-tag">{r.tag}</span>}
                     <span className="video-title">{r.t}</span>
                     <span className="video-line">{r.s}</span>
-                    <span className="reel-go"><Icon name="instagram" size={19} />Watch on Instagram</span>
+                    <span className="reel-go"><Icon name="instagram" size={19} />{words.reel}</span>
                   </span>
                 </a>
               ))}

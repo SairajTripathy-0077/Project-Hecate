@@ -1,5 +1,5 @@
 'use client';
-import { useMemo, useState, type ComponentType } from 'react';
+import { useEffect, useMemo, useState, type ComponentType } from 'react';
 import type { Content, SectionId } from '@/lib/content';
 import { buildSite, type SiteView } from '@/lib/view';
 import { Header } from './Header';
@@ -44,6 +44,13 @@ const SECTIONS: Record<SectionId, ComponentType<SectionProps>> = {
 export function Site({ content, preview = false, openId = '' }: { content: Content; preview?: boolean; openId?: string }) {
   const site = useMemo(() => buildSite(content), [content]);
   const [chosen, choose] = useState('');
+  // a service page leads here with its session already chosen, as in /#book-twin
+  useEffect(() => {
+    const id = !preview && location.hash.match(/^#book-(.+)/)?.[1];
+    if (!id) return;
+    choose(id);
+    document.getElementById('s-book')?.scrollIntoView();
+  }, [preview]);
   return (
     <div id="top" className={preview ? 'site still' : 'site'}>
       <Header site={site} />

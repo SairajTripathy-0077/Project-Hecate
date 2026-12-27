@@ -19,6 +19,23 @@ export type Session = {
   birth: boolean;
   on: boolean;
 };
+/** A page of its own for one service, so that search engines can find it */
+export type Page = {
+  /** Its address: thehighpriestess.in/<id> */
+  id: string;
+  on: boolean;
+  name: string;
+  title: string;
+  /** For search engines */
+  text: string;
+  hindi: string;
+  about: string;
+  /** One question on each line */
+  asks: string;
+  /** Ids of its sessions, with spaces between them */
+  with: string;
+  photo: Photo;
+};
 export type SectionId = 'need' | 'year' | 'tarot' | 'svc' | 'care' | 'akashic' | 'chakra' | 'feedback' | 'moon' | 'about' | 'watch' | 'pets' | 'steps' | 'questions' | 'book';
 
 export type Content = {
@@ -60,6 +77,19 @@ export type Content = {
     facebookName: string;
   };
   sessions: Session[];
+  /** Words in the booking form */
+  form: {
+    name: string; phone: string; session: string; choose: string; missing: string; birth: string; birthHint: string; date: string; time: string;
+    lang: string; langs: string; note: string; adult: string; button: string; privacy: string; ready: string; open: string; first: string;
+  };
+  /** Small words used in many places */
+  words: Record<
+    'chat' | 'services' | 'now' | 'book' | 'bookThis' | 'good' | 'ready' | 'noPrice' | 'swipe' | 'english' | 'views' | 'reel' | 'privacy' | 'all' | Group | 'healTab' | 'careTab'
+    | 'asks' | 'prices' | 'ask' | 'more' | 'lostTitle' | 'lostText' | 'lostButton', string>;
+  /** What search engines and link previews show for the main page */
+  seo: { title: string; text: string; keywords: string };
+  privacy: { title: string; items: Pair[] };
+  pages: Page[];
 };
 export type Part = keyof Content;
 
@@ -80,6 +110,8 @@ export const BLANK: Record<string, object> = {
   'steps.items': { a: '', b: '' },
   'questions.items': { q: '', a: '' },
   sessions: { id: '', group: 'read', art: 'growing-moon', name: '', inr: '', usd: '', time: '', about: '', good: '', ready: '', adult: false, birth: false, on: true },
+  'privacy.items': { a: '', b: '' },
+  pages: { id: '', on: true, name: '', title: '', text: '', hindi: '', about: '', asks: '', with: '', photo: ORIGINAL.hero.photo },
 };
 
 /** Card pictures, in public/cards */
@@ -131,7 +163,8 @@ export function clean<K extends Part>(part: K, value: unknown): Content[K] {
 }
 
 const LINKS = ['url', 'instagram', 'youtube', 'page', 'facebook'];
-const GROUPS = ['tarot', 'year', 'read', 'chart', 'heal', 'care', 'pets'];
+/** In the order they are shown */
+export const GROUPS: Group[] = ['tarot', 'year', 'read', 'chart', 'heal', 'care', 'pets'];
 
 function fit(shape: unknown, value: unknown, path: string): unknown {
   const key = path.slice(path.lastIndexOf('.') + 1);
@@ -151,8 +184,9 @@ function fit(shape: unknown, value: unknown, path: string): unknown {
   if (LINKS.includes(key)) return link(value);
   if (key === 'whatsapp') return digits(value).slice(0, 15);
   if (key === 'id' || key === 'to') return value.replace(/[^\w-]/g, '').slice(0, 40);
-  if (key === 'group') return GROUPS.includes(value) ? value : shape;
+  if (key === 'group') return GROUPS.includes(value as Group) ? value : shape;
   if (key === 'art') return CARDS.some(([name]) => name === value) ? value : shape;
+  if (/^(form|words)\./.test(path) && !value.trim()) return shape; // a button or a box without its words would be useless
   return value.slice(0, 5000);
 }
 
@@ -172,6 +206,9 @@ export function link(typed: string): string {
   }
 }
 
+/** Addresses that already lead somewhere else */
+const TAKEN = ['admin', 'privacy', 'uploads'];
+
 /** Reasons not to put a change on the website yet, in words for the admin */
 export function problem(content: Content): string {
   const number = digits(content.contact.whatsapp);
@@ -179,5 +216,8 @@ export function problem(content: Content): string {
     return 'The WhatsApp number looks incomplete. Start with the country code, like 91 for India.';
   const ids = content.sessions.map((s) => s.id);
   if (new Set(ids).size !== ids.length) return 'Two sessions got mixed up. Press Undo and try again.';
+  const pages = content.pages.map((p) => p.id);
+  if (pages.some((id) => !id || TAKEN.includes(id)) || new Set(pages).size !== pages.length)
+    return 'Every service page needs an address of its own. One is empty, used twice, or taken by another part of the website.';
   return '';
 }

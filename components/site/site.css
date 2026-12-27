@@ -351,12 +351,22 @@ textarea.box { resize: vertical; }
 .footer-words { flex: 2 1 min(100%, 420px); min-width: 0; }
 .footer-menu { display: flex; flex-wrap: wrap; gap: 0 24px; margin-bottom: 14px; }
 .footer-menu a { padding: 9px 0; }
+.footer-pages b { flex: 1 0 100%; }
 .footer-words p { max-width: 46em; font-size: 16px; line-height: 1.55; }
 
 /* Buttons that stay at the bottom of a phone */
 .quick { display: none; position: sticky; bottom: 0; z-index: 8; padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid #f0b9cd; background: #fff; box-shadow: 0 -8px 24px rgba(122, 11, 63, .12); }
 .quick a { flex: 1; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 14px; font-weight: 600; line-height: 1.2; text-decoration: none; }
 .quick .quick-book { flex: 1.35; background: var(--rose); color: #fff; font-size: 18px; }
+
+/* ---- service pages */
+.crumbs { margin-bottom: 14px; font-size: 16px; color: var(--gold-soft); }
+.crumbs a { color: inherit; }
+.service .title.smaller { font-size: clamp(34px, 4cqi, 54px); }
+.service .feature .hindi { margin-top: 18px; }
+.service .feature .btns { margin-top: 26px; }
+.service .feature .btn { padding: 12px 30px; }
+.service .care-note { margin-top: 24px; }
 
 /* ---- movement */
 .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flick 3.4s ease-in-out infinite; }

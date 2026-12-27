@@ -24,7 +24,7 @@ const PLACES: { view: View; name: string; short: string; icon: IconName }[] = [
 
 /** Where the preview should be for each screen */
 const aimFor = (view: View, id: string) =>
-  ({ section: id === 'site' ? '.top' : `[data-sec="${id}"]`, session: `[data-svc="${id}"]`, sessions: '[data-sec="tarot"]', contact: '[data-sec="about"]', home: '', bookings: '', page: '', photos: '[data-pic="hero.photo"]' })[view];
+  ({ section: ['site', 'pages', 'seo', 'words', 'privacy'].includes(id) ? '.top' : `[data-sec="${id}"]`, session: `[data-svc="${id}"]`, sessions: '[data-sec="tarot"]', contact: '[data-sec="about"]', home: '', bookings: '', page: '', photos: '[data-pic="hero.photo"]' })[view];
 
 export function Admin({ content, stamps, practice }: { content: Content; stamps: Stamps; practice: boolean }) {
   const work = useDraft({ content, stamps });
@@ -75,6 +75,7 @@ export function Admin({ content, stamps, practice }: { content: Content; stamps:
   const here = view === 'section' ? 'page' : view === 'session' ? 'sessions' : view;
   const n = work.changes;
   const status = work.saving ? 'Updating the website…' : n ? `${n} ${n === 1 ? 'change' : 'changes'} not on the website yet` : 'Website is up to date';
+  const page = view !== 'section' ? '' : id === 'privacy' ? id : id === 'pages' ? item : '';
   const count = bookings.fresh ? <span className="a-count" aria-label={bookings.fresh + ' new'}>{bookings.fresh}</span> : null;
   const update = <button type="button" className="a-btn" disabled={!n || work.saving} onClick={() => publish()}>Update website</button>;
   const website = <a className="a-link" href="/" target="_blank"><Icon name="out" size={18} />Open website</a>;
@@ -138,7 +139,7 @@ export function Admin({ content, stamps, practice }: { content: Content; stamps:
             </nav>
           </div>
 
-          {(wide || see) && <Preview draft={draft} target={target} openId={view === 'session' ? id : ''} full={see && !wide} close={back} open={(v, i) => { tapped.current = v !== view || i !== id; go(v, i); }} />}
+          {(wide || see) && <Preview draft={draft} page={page} target={target} openId={view === 'session' ? id : ''} full={see && !wide} close={back} open={(v, i) => { tapped.current = v !== view || i !== id; go(v, i); }} />}
         </div>
         {toast && <p className="a-toast" role="status">{toast}</p>}
       </div>

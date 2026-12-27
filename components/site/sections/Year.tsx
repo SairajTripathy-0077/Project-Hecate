@@ -3,7 +3,7 @@ import { Art, Ornament } from '../Art';
 import { StarList } from '../StarList';
 
 export function Year({ site, choose }: SectionProps) {
-  const { year } = site.c;
+  const { year, words } = site.c;
   return (
     <section className="year on-rose">
       <div className="wrap split">
@@ -19,7 +19,7 @@ export function Year({ site, choose }: SectionProps) {
                 <p className="plan-name">{p.name}</p>
                 <p className="plan-about">{p.about}</p>
                 <p className="plan-price">{p.price}</p>
-                <a className="btn" href="#s-book" aria-label={'Book ' + p.label} onClick={() => choose(p.id)}>Book {p.name.toLowerCase()}</a>
+                <a className="btn" href="#s-book" aria-label={`${words.book} ${p.label}`} onClick={() => choose(p.id)}>{words.book} {p.name.toLowerCase()}</a>
               </div>
             ))}
           </div>

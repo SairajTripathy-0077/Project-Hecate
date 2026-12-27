@@ -1,10 +1,13 @@
 import { useState } from 'react';
+import type { Content } from '@/lib/content';
 import type { Shown } from '@/lib/view';
 import { CardArt } from './Art';
+import { SessionBody } from './SessionBody';
 
 /** Sessions with their picture, price and details. On a phone one is open at a time, on larger screens all of them are. */
-export function SessionList({ items, two = false, choose, openId }: {
+export function SessionList({ items, words, two = false, choose, openId }: {
   items: Shown[];
+  words: Content['words'];
   /** In two columns, where there is room */
   two?: boolean;
   choose: (id: string) => void;
@@ -27,12 +30,7 @@ export function SessionList({ items, two = false, choose, openId }: {
             <p className="svc-time">{s.time}</p>
           </div>
           <svg className="plus" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3V19M3 11H19" stroke="#A8265F" strokeWidth="1.6" strokeLinecap="round" /></svg>
-          <div className="svc-body">
-            <p className="svc-about">{s.about}</p>
-            {s.good && <p className="svc-more"><b>Good for:</b> {s.good}</p>}
-            {s.ready && <p className="svc-more"><b>Keep ready:</b> {s.ready}</p>}
-            <a className="btn" href="#s-book" aria-label={'Book ' + s.label} onClick={() => choose(s.id)}>Book this</a>
-          </div>
+          <SessionBody s={s} words={words} href="#s-book" onBook={() => choose(s.id)} />
         </article>
       ))}
     </div>

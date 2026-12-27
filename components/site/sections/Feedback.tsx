@@ -2,7 +2,7 @@ import type { SectionProps } from '../Site';
 import { Art, Ornament } from '../Art';
 
 export function Feedback({ site, bg }: SectionProps) {
-  const { feedback, contact } = site.c;
+  const { feedback, contact, words } = site.c;
   return (
     <section style={{ background: bg }}>
       <div className="wrap">
@@ -14,7 +14,7 @@ export function Feedback({ site, bg }: SectionProps) {
             <figure key={i} className="quote">
               <figcaption><Art name="lotus" />{m.t}</figcaption>
               <blockquote>{m.q}</blockquote>
-              {m.g && <p className="quote-english">In English: {m.g}</p>}
+              {m.g && <p className="quote-english">{words.english} {m.g}</p>}
             </figure>
           ))}
         </div>

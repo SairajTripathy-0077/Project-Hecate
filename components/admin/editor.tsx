@@ -78,6 +78,18 @@ export function Phone({ at, label, help }: Box) {
   );
 }
 
+/** The end of a page's address: small letters, numbers and hyphens */
+export function Address({ at, label, help, hint }: Box) {
+  const { draft, put } = useEditor();
+  return (
+    <label className="a-f"><Label>{label}</Label>
+      <input className="a-in" type="text" autoCapitalize="none" spellCheck={false} value={getAt(draft, at)} placeholder={hint}
+        onChange={(e) => put(at, e.target.value.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '').slice(0, 40))} />
+      <Help>{help}</Help>
+    </label>
+  );
+}
+
 /** Rupees or dollars. An empty box means no price in that currency. */
 export function Price({ at, sign, label, small, onFocus }: { at: string; sign: '₹' | '$'; label: string; small?: string; onFocus?: () => void }) {
   const { draft, put } = useEditor();
@@ -107,6 +119,18 @@ export function Pills({ at, label, options }: Box & { options: [string, string][
   return (
     <div className="a-f" role="radiogroup" aria-label={label}><Label>{label}</Label>
       <div className="a-pills">{options.map(([id, name]) => <button key={id} type="button" className="a-pill" role="radio" aria-checked={id === now} onClick={() => put(at, id)}>{name}</button>)}</div>
+    </div>
+  );
+}
+
+/** Any number of choices, kept as ids with spaces between them */
+export function Several({ at, label, options }: Box & { options: [string, string][] }) {
+  const { draft, put } = useEditor();
+  const now: string[] = getAt(draft, at).split(' ');
+  const flip = (id: string) => options.map(([o]) => o).filter((o) => now.includes(o) !== (o === id)).join(' ');
+  return (
+    <div className="a-f" role="group" aria-label={label}><Label>{label}</Label>
+      <div className="a-pills">{options.map(([id, name]) => <button key={id} type="button" className="a-pill" role="checkbox" aria-checked={now.includes(id)} onClick={() => put(at, flip(id))}>{name}</button>)}</div>
     </div>
   );
 }

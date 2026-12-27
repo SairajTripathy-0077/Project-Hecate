@@ -8,7 +8,7 @@ import { TOP_STARS } from './star-places';
 const FAN = ['rising-energy', 'angel-wings', 'birth-chart', 'growing-moon'];
 
 export function Hero({ site }: { site: SiteView }) {
-  const { hero } = site.c;
+  const { hero, words } = site.c;
   return (
     <section className="hero on-rose" data-sec="hero">
       <Stars at={TOP_STARS} />
@@ -30,7 +30,7 @@ export function Hero({ site }: { site: SiteView }) {
           <p className="hero-lead">{hero.text}</p>
           <div className="btns">
             <a className="btn white" href="#s-book">{hero.button}</a>
-            <a className="btn line" href={site.hello}><Icon name="chat" />WhatsApp</a>
+            <a className="btn line" href={site.hello}><Icon name="chat" />{words.chat}</a>
           </div>
           {site.lowest && <p className="from">{hero.note} {site.lowest}</p>}
         </div>

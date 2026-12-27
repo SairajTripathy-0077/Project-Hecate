@@ -6,14 +6,13 @@ import { connection } from 'next/server';
 
 export async function generateMetadata(): Promise<Metadata> {
   await connection();
-  const { hero } = await contentForVisitors();
-  const name = `${hero.title} ${hero.by}`;
+  const { hero, seo } = await contentForVisitors();
   return {
     metadataBase: new URL(process.env.SITE_URL!),
-    title: { default: `${name} | Tarot, Akashic, Kundali and healing`, template: `%s | ${name}` },
-    description: hero.text,
-    openGraph: { type: 'website', siteName: name, locale: 'en_IN', url: '/' },
+    title: { default: seo.title, template: `%s | ${hero.title} ${hero.by}` },
+    keywords: seo.keywords,
     formatDetection: { telephone: false },
+    verification: { google: 'Iw3LQ6_ZqpRau2hoZuNPV-1oITC-osRrdNCfqcFlDYE' }, // shows Google Search Console who owns the website
   };
 }
 

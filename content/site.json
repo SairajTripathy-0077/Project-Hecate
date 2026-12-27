@@ -799,5 +799,317 @@
       "birth": false,
       "on": true
     }
+  ],
+  "form": {
+    "name": "Your name",
+    "phone": "Phone, with country code",
+    "session": "Session",
+    "choose": "Choose a session",
+    "missing": "Please choose a session.",
+    "birth": "Birth date, time and place",
+    "birthHint": "e.g. 14 March 1992, 6:40 am, Jaipur",
+    "date": "Preferred date",
+    "time": "Preferred local time",
+    "lang": "Language",
+    "langs": "Hindi, English, Punjabi",
+    "note": "What would you like to ask? (optional)",
+    "adult": "I am 18 or older",
+    "button": "Write my WhatsApp message",
+    "privacy": "Your details are used only to arrange your session.",
+    "ready": "Your message is ready",
+    "open": "Open WhatsApp and send",
+    "first": "Namaste Ritashu, I would like to book a session."
+  },
+  "words": {
+    "chat": "WhatsApp",
+    "services": "Services",
+    "now": "Book now",
+    "book": "Book",
+    "bookThis": "Book this",
+    "good": "Good for:",
+    "ready": "Keep ready:",
+    "noPrice": "Price on WhatsApp",
+    "swipe": "Swipe to see all",
+    "english": "In English:",
+    "views": "views",
+    "reel": "Watch on Instagram",
+    "privacy": "Privacy",
+    "all": "All",
+    "tarot": "Tarot",
+    "year": "prediction",
+    "read": "Readings",
+    "chart": "Charts",
+    "heal": "Healing and energy",
+    "healTab": "Healing",
+    "care": "Counselling and self-love",
+    "careTab": "Counselling",
+    "pets": "Pets",
+    "asks": "Questions people bring",
+    "prices": "Sessions and prices",
+    "ask": "Ask on WhatsApp",
+    "more": "Every service in detail",
+    "lostTitle": "This page is not here",
+    "lostText": "The link may be old or mistyped.",
+    "lostButton": "Go to the website"
+  },
+  "seo": {
+    "title": "Online Tarot Reading and Kundali | High Priestess by Ritashu",
+    "text": "Online tarot reading, Kundali, Akashic records, numerology and healing with Ritashu, a certified tarot reader. In Hindi, English and Punjabi, on WhatsApp.",
+    "keywords": "online tarot reading, tarot card reading in Hindi, tarot card reader, love tarot reading, career tarot reading, current feelings tarot, twin flame reading, soulmate reading, Akashic records reading, Kundali reading, janam kundali, birth chart reading, numerology report, mulank, bhagyank, 2027 prediction, angel message reading, energy healing, chakra meditation, full moon ritual, new moon manifestation, relationship counselling, self-love classes, pet reading, टैरो कार्ड रीडिंग, जन्म कुंडली, अंक ज्योतिष, High Priestess by Ritashu, High Priestess 777"
+  },
+  "privacy": {
+    "title": "Privacy",
+    "items": [
+      {
+        "a": "What you share",
+        "b": "The booking form asks for your name, phone number, the session you want, a date and time, and your language. Some sessions also need your birth date, time and place. You can add a question if you like."
+      },
+      {
+        "a": "What it is used for",
+        "b": "Your details are used to arrange and prepare your session, and for nothing else. They are not sold, and they are not used for advertising."
+      },
+      {
+        "a": "Where it is kept",
+        "b": "Your request is kept in the private booking list of this website, which is stored by Vercel, the company that hosts the website. Only people who look after the bookings can open it. The message you send on WhatsApp is handled by WhatsApp under its own privacy policy."
+      },
+      {
+        "a": "Photos on this website",
+        "b": "The photos come from Cloudinary, a company that stores and sends pictures for websites. When your browser loads a photo, Cloudinary receives technical details such as your IP address. Nothing you write in the booking form goes there."
+      },
+      {
+        "a": "On your device",
+        "b": "This website does not use advertising or tracking cookies."
+      },
+      {
+        "a": "Seeing or deleting it",
+        "b": "You can ask to see your details, correct them or have them deleted at any time. Send a message on WhatsApp."
+      }
+    ]
+  },
+  "pages": [
+    {
+      "id": "tarot-reading",
+      "on": true,
+      "name": "Tarot reading",
+      "title": "Online Tarot Card Reading in Hindi and English",
+      "text": "Online tarot card reading with Ritashu, a certified tarot reader with 8+ years of experience. Love, career and marriage questions, in Hindi, English or Punjabi.",
+      "hindi": "ऑनलाइन टैरो कार्ड रीडिंग, हिंदी में। अपने मन का सवाल पूछिए।",
+      "about": "A tarot reading looks at your question as it stands today: what is happening, what the other person may be feeling, and what your next step could be. The cards are laid for you, not for a zodiac sign.\nLive readings are one to one, so you can ask follow-up questions as you go. Take a longer session when you want to look at love, career and family together.\nIf you only have one or two questions, choose the short reading. The answers come to you as a voice note.",
+      "asks": "What are they feeling about me right now?\nWill we get back together?\nIs this marriage right for me?\nShould I change my job?\nWhat should I understand before I decide?",
+      "with": "t2 t30 t45 t60",
+      "photo": {
+        "src": "/photos/tarot-cards.webp",
+        "alt": "Ritashu holding a fan of tarot cards",
+        "y": 50
+      }
+    },
+    {
+      "id": "yearly-prediction",
+      "on": true,
+      "name": "2027 prediction",
+      "title": "2027 Prediction, Month by Month",
+      "text": "Your personal 2027 prediction with Ritashu: career, money, love, health and remedies, one month at a time. In Hindi, English or Punjabi.",
+      "hindi": "2027 आपके लिए कैसा रहेगा? महीने-दर-महीने जानिए।",
+      "about": "A yearly horoscope, or rashifal, is written for everyone with the same sign. This prediction is made for you, so keep your birth date, time and place ready.\nIt goes through 2027 one month at a time: career and money, love and relationships, health and energy, the openings to watch for, and what may hold you back, with remedies.",
+      "asks": "Which months are good for a new job or business?\nWhen could things move forward in love?\nWhen should I slow down and look after myself?\nWhich remedies can help me this year?",
+      "with": "y12 y6",
+      "photo": {
+        "src": "/photos/ritashu-smiling.webp",
+        "alt": "Ritashu smiling in a softly lit room",
+        "y": 20
+      }
+    },
+    {
+      "id": "twin-flame-reading",
+      "on": true,
+      "name": "Twin flame reading",
+      "title": "Twin Flame and Soulmate Reading Online",
+      "text": "Is it a twin flame, a soulmate or a lesson? A one-to-one reading with Ritashu about the bond, what each of you feels now, and the next step. In Hindi or English.",
+      "hindi": "ट्विन फ्लेम, सोलमेट या एक सीख? अपने रिश्ते को गहराई से समझिए।",
+      "about": "Some connections pull so strongly that nothing else feels clear. This reading looks at the bond itself: what each of you is feeling now, why it keeps pulling, and what the next step may be.\nIt helps during separation and no contact, with mixed signals, and when a relationship keeps starting and stopping.",
+      "asks": "Is this my twin flame or my soulmate?\nWhy did they go silent?\nIs this separation going to end?\nShould I wait, or move on?",
+      "with": "twin",
+      "photo": {
+        "src": "/photos/ritashu-with-flowers.webp",
+        "alt": "Ritashu reaching up to pink bougainvillea",
+        "y": 50
+      }
+    },
+    {
+      "id": "akashic-records-reading",
+      "on": true,
+      "name": "Akashic records reading",
+      "title": "Akashic Records Reading Online",
+      "text": "An Akashic records reading with Ritashu for life purpose, repeating patterns and old wounds. Online, one to one, in Hindi, English or Punjabi.",
+      "hindi": "आकाशिक रिकॉर्ड रीडिंग: जो बार-बार हो रहा है, उसके पीछे क्या है?",
+      "about": "The Akashic records are often described as a library of every soul: what it has lived, learned and still carries. Yours are read for the lessons and patterns behind your life today.\nThis is a session for the big questions. Bring two or three of them, and your full name.",
+      "asks": "Why does this keep happening to me?\nWhat am I here to do?\nWhat is this relationship teaching me?\nWhat am I still carrying from the past?",
+      "with": "akashic",
+      "photo": {
+        "src": "/photos/akashic.webp",
+        "alt": "Ritashu in a garden, looking up into the light",
+        "y": 50
+      }
+    },
+    {
+      "id": "kundali-reading",
+      "on": true,
+      "name": "Kundali reading",
+      "title": "Online Kundali Reading (Janam Kundali)",
+      "text": "Janam Kundali reading with Ritashu for career, marriage, money and the phases ahead, with remedies where needed. Online, in Hindi, English or Punjabi.",
+      "hindi": "जन्म कुंडली: करियर, शादी, धन और आने वाला समय।",
+      "about": "Your Kundali, or birth chart, is a picture of the sky at the moment you were born. It is read for career, marriage, money and the phases ahead, with remedies where they are needed.\nThe chart depends on the exact time, so keep your birth date, time and place ready. If you are not sure of the time, say so when you book.",
+      "asks": "When is a good time for marriage?\nWhich way should my career go?\nIs this a good phase to start a business?\nWhich remedies suit my chart?",
+      "with": "kundali",
+      "photo": {
+        "src": "/photos/ritashu-standing.webp",
+        "alt": "Ritashu standing in a beige outfit, smiling, one hand on a table",
+        "y": 50
+      }
+    },
+    {
+      "id": "numerology-report",
+      "on": true,
+      "name": "Numerology report",
+      "title": "Numerology Report: Mulank, Bhagyank and Name",
+      "text": "A personal numerology report with Ritashu: your mulank, your destiny number (bhagyank), your name and the numbers that support you. In Hindi, English or Punjabi.",
+      "hindi": "अंक ज्योतिष: आपका मूलांक, भाग्यांक और नाम क्या कहते हैं?",
+      "about": "Numerology, or ank jyotish, reads the numbers in your birth date and your name. Your mulank comes from the day you were born: for the 14th it is 1 + 4 = 5. Your destiny number, or bhagyank, comes from the full date.\nThe report brings them together: your nature, your strengths, and the numbers that support you.",
+      "asks": "What do my mulank and bhagyank say about me?\nWhich numbers are lucky for me?\nDoes the spelling of my name suit me?",
+      "with": "numero",
+      "photo": {
+        "src": "/photos/ritashu-with-cards.webp",
+        "alt": "Ritashu seated on a white verandah in a floral outfit, smiling, with tarot cards on the table",
+        "y": 50
+      }
+    },
+    {
+      "id": "angel-message-reading",
+      "on": true,
+      "name": "Angel message",
+      "title": "Angel Message Reading Online",
+      "text": "A gentle angel message reading with Ritashu for one part of your life, with time to talk through what it means. Online, in Hindi, English or Punjabi.",
+      "hindi": "इस समय आपके लिए एंजेल्स का क्या संदेश है?",
+      "about": "This is a gentle reading for the moment you are in. It brings the angels’ message on one part of your life, with time to talk through what it means for you.\nMany people choose it when they need comfort, a sign, or a small push forward. Come with one situation you want a message about.",
+      "asks": "What do I need to hear right now?\nAm I on the right path?\nWhat sign should I look out for?",
+      "with": "angel",
+      "photo": {
+        "src": "/photos/ritashu-smiling.webp",
+        "alt": "Ritashu smiling in a softly lit room",
+        "y": 20
+      }
+    },
+    {
+      "id": "energy-healing",
+      "on": true,
+      "name": "Energy healing",
+      "title": "Online Energy Healing and Releasing",
+      "text": "Candle healing sessions with Ritashu: pink candle healing for the heart, and black candle releasing for letting go. Online, for spiritual support.",
+      "hindi": "एनर्जी हीलिंग: मन का बोझ हल्का करने के लिए।",
+      "about": "There are two kinds of session. The pink candle session is for the heart: energy work for heartbreak, worry and tiring phases, so that what feels heavy can begin to soften.\nThe black candle session is for releasing: old attachments, blocks, and energy that was never yours to carry.\nHealing here is spiritual support. It does not replace a doctor, a therapist or any treatment.",
+      "asks": "How do I let go of the past?\nWhy do I feel so heavy?\nWhat will help me after a break-up?",
+      "with": "healing releasing",
+      "photo": {
+        "src": "/photos/ritashu-standing.webp",
+        "alt": "Ritashu standing in a beige outfit, smiling, one hand on a table",
+        "y": 50
+      }
+    },
+    {
+      "id": "full-moon-new-moon-rituals",
+      "on": true,
+      "name": "Full moon and new moon",
+      "title": "Full Moon and New Moon Rituals and Manifestation",
+      "text": "Learn to use full moon (purnima) and new moon (amavasya) energy with Ritashu: rituals, manifestation techniques, affirmations and personal guidance.",
+      "hindi": "पूर्णिमा और अमावस्या की ऊर्जा को अपने जीवन में लाइए।",
+      "about": "The new moon, amavasya, is a time to begin. The full moon, purnima, is a time to let go. This session shows you how to use that energy in your own life.\nYou get simple rituals for the night itself, a way to set an intention and stay with it, affirmations to repeat day by day, and advice on what this moon may be asking of you.",
+      "asks": "What should I do on the night of the full moon?\nHow do I set an intention on the new moon?\nWhat should I let go of now?",
+      "with": "moon",
+      "photo": {
+        "src": "/photos/ritashu-full-moon.webp",
+        "alt": "Ritashu sitting by the water at night, looking at the full moon",
+        "y": 50
+      }
+    },
+    {
+      "id": "chakra-meditation",
+      "on": true,
+      "name": "Chakra meditation",
+      "title": "Guided Seven Chakra Meditation Online",
+      "text": "A guided meditation through the seven chakras with Ritashu, from the root to the crown, to settle the mind. Online, in Hindi, English or Punjabi.",
+      "hindi": "सात चक्रों का गाइडेड मेडिटेशन, मूलाधार से सहस्रार तक।",
+      "about": "This guided meditation moves up through the body, one energy centre at a time: root, sacral, solar plexus, heart, throat, third eye and crown.\nIt is made for restless thoughts, stress, and anyone who wants to start a practice. You need no experience, only a quiet room and comfortable clothes.",
+      "asks": "How do I start meditating?\nHow can I quiet my thoughts?\nWhich chakra needs my attention?",
+      "with": "meditation",
+      "photo": {
+        "src": "/photos/chakras.webp",
+        "alt": "Ritashu seated calmly in the evening, hands folded",
+        "y": 50
+      }
+    },
+    {
+      "id": "relationship-counselling",
+      "on": true,
+      "name": "Relationship counselling",
+      "title": "Relationship Counselling Online in Hindi and English",
+      "text": "Talk about your partner, family or a friendship with Ritashu: what is going wrong, what each of you needs, and how to handle it. In Hindi, English or Punjabi.",
+      "hindi": "रिश्तों में उलझन है? खुलकर बात कीजिए।",
+      "about": "Talk about your partner, your family or a friendship: what is going wrong, what each of you needs, and how to handle it from here.\nIt is for arguments that keep coming back, for distance and broken trust, and for the things you find hard to say.",
+      "asks": "Why do we keep having the same argument?\nHow do I trust again?\nHow do I say what I feel?\nHow should I deal with my family?",
+      "with": "relation",
+      "photo": {
+        "src": "/photos/ritashu-standing.webp",
+        "alt": "Ritashu standing in a beige outfit, smiling, one hand on a table",
+        "y": 50
+      }
+    },
+    {
+      "id": "anxiety-support",
+      "on": true,
+      "name": "Support for anxious days",
+      "title": "Someone to Talk to About Anxiety and Low Days",
+      "text": "A calm, private talk with Ritashu about worry, low days and thoughts that will not stop. Support alongside your doctor or therapist, not a replacement.",
+      "hindi": "मन भारी है? आराम से, अपने शब्दों में बात कीजिए।",
+      "about": "Some days you do not need a prediction. You need someone who listens. Take your time, say it in your own words, in Hindi, English or Punjabi, and find the next small step.\nThis is support and guidance for everyday life. It is not medical treatment, and it does not replace your doctor or therapist.",
+      "asks": "Why can I not stop worrying?\nWhat can I do on a low day?\nWho can I talk to without being judged?",
+      "with": "anxiety",
+      "photo": {
+        "src": "/photos/ritashu-standing.webp",
+        "alt": "Ritashu standing in a beige outfit, smiling, one hand on a table",
+        "y": 50
+      }
+    },
+    {
+      "id": "self-love-classes",
+      "on": true,
+      "name": "Self-love classes",
+      "title": "Self-Love and Self-Care Classes Online",
+      "text": "Online self-love classes with Ritashu: self-worth, healthy limits, rest and small habits of care for every day. In Hindi, English or Punjabi.",
+      "hindi": "खुद से प्यार करना सीखिए, एक-एक छोटे कदम से।",
+      "about": "These classes are about being as kind to yourself as you are to others: self-worth, healthy limits, rest, and small habits of care for every day.\nThey suit you when confidence is low, when you always put others first, or when you want a fresh start. Keep a notebook with you.",
+      "asks": "How do I stop putting myself last?\nHow do I set limits without guilt?\nWhere do I begin after a hard time?",
+      "with": "selflove",
+      "photo": {
+        "src": "/photos/ritashu-with-flowers.webp",
+        "alt": "Ritashu reaching up to pink bougainvillea",
+        "y": 50
+      }
+    },
+    {
+      "id": "pet-reading",
+      "on": true,
+      "name": "Pet reading",
+      "title": "Pet Reading Online: What Your Pet Is Feeling",
+      "text": "Find out what your pet may be feeling, what they expect from you and what may be bothering them, in an online pet reading with Ritashu.",
+      "hindi": "आपका पेट क्या महसूस कर रहा है? जानिए।",
+      "about": "Pets feel everything and say nothing. This session looks at what your pet is feeling, what they expect from you, and what may be bothering them.\nIt suits new pets, sudden changes in mood, and anyone missing their bond. Keep your pet’s name, age and a clear photo ready. If your pet is unwell, please see your vet first.",
+      "asks": "What is my pet trying to tell me?\nWhy has my pet’s mood changed?\nIs my pet happy with me?",
+      "with": "pet",
+      "photo": {
+        "src": "/photos/ritashu-with-white-puppy.webp",
+        "alt": "Ritashu in glasses, holding a fluffy white puppy close",
+        "y": 50
+      }
+    }
   ]
 }

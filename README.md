@@ -28,7 +28,7 @@ Do these once, in this order.
 4. **Password.** In the project open "Settings", then "Environment Variables", and add `ADMIN_PASSWORD` with the password for the admin. Use a long one: a short sentence works well. Never write it in the code.
 5. **Deploy again.** Open "Deployments" and choose "Redeploy" on the newest one. The storage and the password work only after this. The admin is at `your-address/admin`.
 6. **Try it.** Change one price in the admin, press Update website, and look at the website on another phone. Send one booking from the form and find it in the admin.
-7. **Domain.** In the project open "Settings", then "Domains", and add the domain. When it works, deploy once more, so that shared links show the new address.
+7. **Domain.** In the project open "Settings", then "Domains", and add the domain. The main one is `www.thehighpriestess.in`, and it is also written in `next.config.ts` for search engines. If the main domain ever changes, change it there too.
 
 To change the password later, change `ADMIN_PASSWORD` and deploy again. Everyone then has to sign in with the new one.
 
@@ -36,9 +36,14 @@ After that, every push to the main branch goes online by itself.
 
 ## What Ritashu can do alone
 
-Prices, sessions, words, photos, feedback, videos, questions, the yearly prediction, the order of the page, the phone number and social links, and all booking requests. It works on a phone.
+Prices, sessions, words, photos, feedback, videos, questions, the yearly prediction, the order of the page, the service pages, the small words and buttons, the privacy page, what Google shows, the phone number and social links, and all booking requests. It works on a phone.
 
 New kinds of sections, a different look, or payments need a change in the code.
+
+## Google
+
+1. Open [Google Search Console](https://search.google.com/search-console), add `https://www.thehighpriestess.in/` as a "URL prefix" and choose "HTML tag". The code is already in the website (`app/layout.tsx`), so press Verify.
+2. Open "Sitemaps" and send `sitemap.xml`. It lists every page and keeps itself up to date.
 
 ## Good to know
 

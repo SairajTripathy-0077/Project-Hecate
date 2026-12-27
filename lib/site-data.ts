@@ -82,12 +82,12 @@ const PAGE = 60;
 const newId = () => new Date().toISOString().replace(/[:.]/g, '-') + '-' + randomBytes(4).toString('hex');
 
 export async function addBooking(form: BookingForm): Promise<void> {
-  const { sessions, year } = await contentForVisitors();
-  const session = sessions.find((s) => s.id === form.session && s.on);
+  const content = await contentForVisitors();
+  const session = content.sessions.find((s) => s.id === form.session && s.on);
   if (!session) return;
   const { website: _, ...kept } = form;
   const id = newId();
-  const booking: Booking = { ...kept, id, session: label(session, year.year), price: money(session), status: 'New' };
+  const booking: Booking = { ...kept, id, session: label(session, content), price: money(session, content), status: 'New' };
   await (await box('bookings')).write(id + '.json', JSON.stringify(booking), 'new');
 }
 

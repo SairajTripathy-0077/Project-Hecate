@@ -1,15 +1,20 @@
 import { useCallback, useDeferredValue, useEffect, useRef, useState, type MouseEvent } from 'react';
 import type { Content } from '@/lib/content';
-import { partName } from '@/lib/draft';
+import { getAt, partName } from '@/lib/draft';
+import { buildSite } from '@/lib/view';
 import { Icon } from '../Icon';
+import { PrivacyPage } from '../site/PrivacyPage';
+import { ServicePage } from '../site/ServicePage';
 import { Site } from '../site/Site';
 
 export type Target = { selector: string; n: number };
 type Mark = { id: string; name: string; top: number; left: number; width: number; height: number };
 
 /** The website on a phone, drawn from the draft. Tapping a part opens its editor. */
-export function Preview({ draft, target, openId, full, close, open }: {
+export function Preview({ draft, page: at, target, openId, full, close, open }: {
   draft: Content;
+  /** Another page to show in place of the main one: "privacy", or a service page like "pages.3" */
+  page: string;
   /** What to scroll to. A higher n asks again for the same place. */
   target: Target;
   /** A session to keep open */
@@ -23,6 +28,7 @@ export function Preview({ draft, target, openId, full, close, open }: {
   const page = useRef<HTMLDivElement>(null);
   const [mark, setMark] = useState<Mark | null>(null);
   const shown = useDeferredValue(draft); // typing stays quick, the preview follows
+  const service = at.startsWith('pages.') ? getAt(shown, at) : undefined;
   const opened = useRef(false); // the first jump is instant, later ones glide
 
   useEffect(() => {
@@ -69,9 +75,11 @@ export function Preview({ draft, target, openId, full, close, open }: {
     <aside className={full ? 'a-prev a-full' : 'a-prev'} aria-label="Preview of the website">
       <div className="a-prev-top"><p><b>Live preview.</b> Tap any part to change it.</p><button type="button" className="a-btn2 a-shut" onClick={close}><Icon name="close" size={18} width={2} />Close</button></div>
       <div className="a-shape">
-        <div className="a-phone" ref={box}>
+        <div className="a-phone" ref={box} key={at}>
           <div className="a-page" ref={page} onMouseMove={hover} onMouseLeave={() => setMark(null)} onClick={(e) => { const hit = under(e); if (hit) open(hit.session ? 'session' : 'section', hit.id); }}>
-            <div inert><Site content={shown} preview openId={openId} /></div>
+            <div inert>
+              {at === 'privacy' ? <PrivacyPage site={buildSite(shown)} /> : service ? <ServicePage site={buildSite(shown)} page={service} /> : <Site content={shown} preview openId={openId} />}
+            </div>
             {mark && <div className="a-mark" style={{ top: mark.top, left: mark.left, width: mark.width, height: mark.height }} aria-hidden="true"><span>{mark.name}</span></div>}
           </div>
         </div>

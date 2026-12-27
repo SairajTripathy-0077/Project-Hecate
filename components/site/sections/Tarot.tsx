@@ -4,7 +4,7 @@ import { CardArt, Ornament } from '../Art';
 import { Photo } from '../Photo';
 
 export function Tarot({ site, bg, choose }: SectionProps) {
-  const { tarot } = site.c;
+  const { tarot, words } = site.c;
   return (
     <section style={{ background: bg }}>
       <div className="wrap">
@@ -18,16 +18,16 @@ export function Tarot({ site, bg, choose }: SectionProps) {
         </div>
         <div className="swipe tarot-cards">
           {site.tarot.map((s) => (
-            <a key={s.id} className="card tarot-card" data-svc={s.id} href="#s-book" aria-label={`Book ${s.label}, ${s.price}`} onClick={() => choose(s.id)}>
+            <a key={s.id} className="card tarot-card" data-svc={s.id} href="#s-book" aria-label={`${words.book} ${s.label}, ${s.price}`} onClick={() => choose(s.id)}>
               <CardArt name={s.art} />
               <span className="tarot-name">{s.name}</span>
               <span className="tarot-price">{s.price}</span>
               <span className="tarot-about">{s.about}</span>
-              <span className="btn line">Book</span>
+              <span className="btn line">{words.book}</span>
             </a>
           ))}
         </div>
-        {site.tarot.length > 1 && <p className="hint">Swipe to see all</p>}
+        {site.tarot.length > 1 && <p className="hint">{words.swipe}</p>}
       </div>
     </section>
   );

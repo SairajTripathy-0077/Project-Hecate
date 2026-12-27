@@ -19,14 +19,14 @@ export function setAt<T>(content: T, at: string, value: unknown): T {
 
 export const changedParts = (a: Content, b: Content): Part[] => PARTS.filter((p) => a[p] !== b[p] && !same(a[p], b[p]));
 
-/** How many changes are waiting: one for each session, one for each box in a section */
+/** How many changes are waiting: one for each session and each service page, one for each box in a section */
 export function countChanges(draft: Content, live: Content): number {
   let n = 0;
   for (const part of changedParts(draft, live)) {
     if (part === 'order') n += 1;
-    else if (part === 'sessions') {
-      const ids = new Set([...draft.sessions, ...live.sessions].map((s) => s.id));
-      const find = (c: Content, id: string) => c.sessions.find((s) => s.id === id);
+    else if (part === 'sessions' || part === 'pages') {
+      const ids = new Set([...draft[part], ...live[part]].map((s) => s.id));
+      const find = (c: Content, id: string) => c[part].find((s) => s.id === id);
       n += [...ids].filter((id) => !same(find(draft, id), find(live, id))).length || 1;
     } else {
       const a = draft[part] as Record<string, unknown>, b = live[part] as Record<string, unknown>;
@@ -57,6 +57,7 @@ export function partName(id: string, year = ORIGINAL.year.year): string {
     site: 'Top bar', hero: 'Top of the page', facts: 'Experience and rating', need: 'Quick questions', year: year + ' prediction', tarot: 'Tarot',
     svc: 'All sessions', care: 'Counselling and self-love', akashic: 'Akashic records', chakra: 'Seven chakras', feedback: 'Client feedback',
     moon: 'Full moon and new moon', about: 'About Ritashu', watch: 'Videos and reels', pets: 'Pets', steps: 'Booking steps', questions: 'Questions and answers', book: 'Booking form', footer: 'Bottom of the page',
+    words: 'Buttons and small words', pages: 'Service pages', privacy: 'Privacy page', seo: 'Google and shared links',
   };
   return names[id] ?? '';
 }

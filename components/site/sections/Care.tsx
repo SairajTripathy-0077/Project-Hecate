@@ -1,7 +1,8 @@
-import { paragraphs, withNumbers } from '@/lib/view';
+import { paragraphs } from '@/lib/view';
 import type { SectionProps } from '../Site';
 import { Arch } from '../Arch';
 import { Ornament } from '../Art';
+import { HelpLine } from '../HelpLine';
 import { SessionList } from '../SessionList';
 
 export function Care({ site, bg, choose, openId }: SectionProps) {
@@ -14,8 +15,8 @@ export function Care({ site, bg, choose, openId }: SectionProps) {
           <h2 className="title center">{care.title}</h2>
           <Ornament />
           {paragraphs(care.text).map((p, i) => <p key={i} className="lead">{p}</p>)}
-          <SessionList items={site.care} choose={choose} openId={openId} />
-          {care.note && <p className="care-note">{withNumbers(care.note).map((piece, i) => (i % 2 ? <a key={i} href={'tel:' + piece.replace(/-/g, '')}>{piece}</a> : piece))}</p>}
+          <SessionList items={site.care} words={site.c.words} choose={choose} openId={openId} />
+          <HelpLine text={care.note} />
         </div>
       </div>
     </section>

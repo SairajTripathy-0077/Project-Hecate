@@ -97,6 +97,7 @@
 .a-swbox { display: flex; align-items: center; justify-content: flex-end; min-height: 44px; }
 .a-add { margin-top: 26px; }
 .a-original { margin-top: 24px; }
+.a-others { margin-top: 34px; }
 
 /* ---- boxes to fill in */
 .a-form { max-width: 700px; display: flex; flex-direction: column; gap: 22px; }

@@ -1,3 +1,4 @@
+'use client';
 import type { Photo as PhotoData } from '@/lib/content';
 import { photoLink } from '@/lib/photos';
 

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { sendBooking } from '@/app/booking';
-import { LANGUAGES, whatsappMessage, type BookingForm } from '@/lib/booking';
+import { whatsappMessage, type BookingForm } from '@/lib/booking';
 import type { SectionProps } from '../Site';
 import { Icon } from '../../Icon';
 import { Art, Ornament } from '../Art';
@@ -29,7 +29,7 @@ export function Booking(props: SectionProps) {
 }
 
 function Form({ site, chosen, choose }: SectionProps) {
-  const session = site.byId(chosen);
+  const session = site.byId(chosen), { form: words, words: { privacy } } = site.c;
   // Both are remembered for one session, so choosing another one closes the list and clears the old message.
   const [pickingFor, setPickingFor] = useState<string | null>(null);
   const [written, setWritten] = useState({ session: '', text: '' });
@@ -57,7 +57,7 @@ function Form({ site, chosen, choose }: SectionProps) {
       session: session.id, name: get('name'), phone: get('phone'), birth: get('birth'), date: get('date'), time: get('time'),
       zone: Intl.DateTimeFormat().resolvedOptions().timeZone, lang: get('lang'), note: get('note'), website: get('website'),
     };
-    const text = whatsappMessage(form, session.label, session.price);
+    const text = whatsappMessage(words.first, form, session.label, session.price);
     // The box with the WhatsApp button opens below this one. The page moves only when the box is not fully on the screen.
     flushSync(() => setWritten({ session: session.id, text }));
     readyBox.current?.scrollIntoView({ block: 'nearest' });
@@ -68,17 +68,17 @@ function Form({ site, chosen, choose }: SectionProps) {
 
   return (
     <form className="form" onSubmit={send}>
-      <div><label htmlFor="f-name">Your name</label><input className="box" id="f-name" name="name" required maxLength={100} autoComplete="name" /></div>
+      <div><label htmlFor="f-name">{words.name}</label><input className="box" id="f-name" name="name" required maxLength={100} autoComplete="name" /></div>
       <div>
-        <label htmlFor="f-phone">Phone, with country code</label>
+        <label htmlFor="f-phone">{words.phone}</label>
         <input className="box" id="f-phone" name="phone" type="tel" required maxLength={24} pattern="[\d\s+\-\(\)]{8,24}" title="Numbers only, starting with the country code" autoComplete="tel" placeholder="+91" />
       </div>
       <div className="wide pick-box" ref={sessionBox}>
-        <p className="form-label" id="f-session">Session</p>
+        <p className="form-label" id="f-session">{words.session}</p>
         <button type="button" className="box pick" aria-expanded={picking} aria-describedby="f-session" onClick={() => { setPickingFor(picking ? null : chosen); setWarn(false); }}>
-          <span>{session ? <>{session.label}, <span className="whole">{session.price}</span></> : 'Choose a session'}</span><Icon name="down" size={16} width={2} />
+          <span>{session ? <>{session.label}, <span className="whole">{session.price}</span></> : words.choose}</span><Icon name="down" size={16} width={2} />
         </button>
-        {warn && !session && <p className="warn" role="alert">Please choose a session.</p>}
+        {warn && !session && <p className="warn" role="alert">{words.missing}</p>}
         {picking && (
           <div className="pick-list" role="radiogroup" aria-labelledby="f-session">
             {site.groups.map((g) => (
@@ -96,21 +96,21 @@ function Form({ site, chosen, choose }: SectionProps) {
         )}
       </div>
       {session?.birth && (
-        <div className="wide"><label htmlFor="f-birth">Birth date, time and place</label><input className="box" id="f-birth" name="birth" maxLength={200} placeholder="e.g. 14 March 1992, 6:40 am, Jaipur" /></div>
+        <div className="wide"><label htmlFor="f-birth">{words.birth}</label><input className="box" id="f-birth" name="birth" maxLength={200} placeholder={words.birthHint} /></div>
       )}
-      <div><label htmlFor="f-date">Preferred date</label><input className="box" id="f-date" name="date" type="date" required min={today || undefined} /></div>
-      <div><label htmlFor="f-time">Preferred local time</label><input className="box" id="f-time" name="time" type="time" /></div>
-      <div className="wide"><label htmlFor="f-lang">Language</label><select className="box" id="f-lang" name="lang">{LANGUAGES.map((l) => <option key={l}>{l}</option>)}</select></div>
-      <div className="wide"><label htmlFor="f-note">What would you like to ask? (optional)</label><textarea className="box" id="f-note" name="note" rows={3} maxLength={1500} /></div>
+      <div><label htmlFor="f-date">{words.date}</label><input className="box" id="f-date" name="date" type="date" required min={today || undefined} /></div>
+      <div><label htmlFor="f-time">{words.time}</label><input className="box" id="f-time" name="time" type="time" /></div>
+      <div className="wide"><label htmlFor="f-lang">{words.lang}</label><select className="box" id="f-lang" name="lang">{site.languages.map((l) => <option key={l}>{l}</option>)}</select></div>
+      <div className="wide"><label htmlFor="f-note">{words.note}</label><textarea className="box" id="f-note" name="note" rows={3} maxLength={1500} /></div>
       <p className="trap" aria-hidden="true"><label>Leave this empty <input name="website" tabIndex={-1} autoComplete="off" /></label></p>
-      <label className="wide agree"><input type="checkbox" required />I am 18 or older</label>
-      <button type="submit" className="wide btn">Write my WhatsApp message</button>
-      <p className="wide privacy-line">Your details are used only to arrange your session. <a href="/privacy">Privacy</a></p>
+      <label className="wide agree"><input type="checkbox" required />{words.adult}</label>
+      <button type="submit" className="wide btn">{words.button}</button>
+      <p className="wide privacy-line">{words.privacy} <a href="/privacy">{privacy}</a></p>
       {message && (
         <div className="wide ready" role="status" ref={readyBox}>
-          <p className="ready-title">Your message is ready</p>
+          <p className="ready-title">{words.ready}</p>
           <p className="ready-text">{message}</p>
-          <a className="btn" href={site.whatsapp(message)}>Open WhatsApp and send</a>
+          <a className="btn" href={site.whatsapp(message)}>{words.open}</a>
         </div>
       )}
     </form>
