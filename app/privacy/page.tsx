@@ -19,6 +19,8 @@ export default async function Privacy() {
       <p>Your request is kept in the private booking list of this website, which is stored by Netlify, the company that hosts the website. Only people who look after the bookings can open it. The message you send on WhatsApp is handled by WhatsApp under its own privacy policy.</p>
       <h2>Seeing or deleting it</h2>
       <p>You can ask to see your details, correct them or have them deleted at any time. Send a message on WhatsApp: <a href={site.hello}>{site.phone}</a>.</p>
+      <h2>Photos on this website</h2>
+      <p>The photos come from Cloudinary, a company that stores and sends pictures for websites. When your browser loads a photo, Cloudinary receives technical details such as your IP address. Nothing you write in the booking form goes there.</p>
       <h2>On your device</h2>
       <p>This website does not use advertising or tracking cookies.</p>
     </Plain>
