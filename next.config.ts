@@ -1,8 +1,10 @@
 import type { NextConfig } from 'next';
 
+// The address of the website. Vercel sets this by itself while building, so there is nothing to fill in.
+const address = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
 const config: NextConfig = {
-  // The address of the website. Netlify sets URL by itself while building, so there is nothing to fill in.
-  env: { SITE_URL: process.env.URL ?? 'http://localhost:3000' },
+  env: { SITE_URL: address ? 'https://' + address : 'http://localhost:3000' },
   // photos from the admin arrive through a server action
   experimental: { serverActions: { bodySizeLimit: '3mb' } },
   // lets you open the practice website on your phone, over the same Wi-Fi
@@ -19,6 +21,8 @@ const config: NextConfig = {
         { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
       ],
     },
+    // The photos and card pictures that come with the project. To replace one, use a new file name.
+    { source: '/:folder(photos|cards)/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }] },
   ],
 };
 export default config;

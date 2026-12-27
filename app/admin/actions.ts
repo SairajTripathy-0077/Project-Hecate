@@ -1,8 +1,22 @@
 'use server';
+import { updateTag } from 'next/cache';
 import type { Part, Stamps } from '@/lib/content';
 import type { Booking, Status } from '@/lib/booking';
-import { whoIsThere } from '@/lib/auth';
-import { addPhoto, listBookings, removeBooking, saveParts, setBookingStatus, type SaveResult } from '@/lib/site-data';
+import { letIn, letOut, whoIsThere } from '@/lib/auth';
+import { brake } from '@/lib/brake';
+import { addPhoto, CONTENT_TAG, listBookings, removeBooking, saveParts, setBookingStatus, type SaveResult } from '@/lib/site-data';
+
+const tooManyTries = brake(10);
+
+/** Returns what went wrong, in words for the form */
+export async function signIn(_: string, form: FormData): Promise<string> {
+  if (await tooManyTries()) return 'Too many tries. Wait 10 minutes and try again.';
+  return (await letIn(String(form.get('password') ?? ''))) ? '' : 'The password is not right.';
+}
+
+export async function signOut(): Promise<void> {
+  await letOut();
+}
 
 // Anyone on the internet can call these functions, so each one checks who is asking before it does anything.
 type SignIn = { ok: false; why: 'signin' };
@@ -11,7 +25,9 @@ const isAdmin = async () => (await whoIsThere()) === 'admin';
 
 export async function saveContent(changes: Partial<Record<Part, unknown>>, stamps: Stamps, force = false): Promise<SaveResult | SignIn> {
   if (!(await isAdmin())) return SIGN_IN;
-  return saveParts(changes, stamps, force === true);
+  const result = await saveParts(changes, stamps, force === true);
+  if (result.ok) updateTag(CONTENT_TAG); // the next visitor sees the change
+  return result;
 }
 
 export async function uploadPhoto(form: FormData): Promise<{ ok: true; src: string } | SignIn | { ok: false; why: 'photo' }> {

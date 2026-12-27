@@ -16,7 +16,7 @@ export default async function Privacy() {
       <h2>What it is used for</h2>
       <p>Your details are used to arrange and prepare your session, and for nothing else. They are not sold, and they are not used for advertising.</p>
       <h2>Where it is kept</h2>
-      <p>Your request is kept in the private booking list of this website, which is stored by Netlify, the company that hosts the website. Only people who look after the bookings can open it. The message you send on WhatsApp is handled by WhatsApp under its own privacy policy.</p>
+      <p>Your request is kept in the private booking list of this website, which is stored by Vercel, the company that hosts the website. Only people who look after the bookings can open it. The message you send on WhatsApp is handled by WhatsApp under its own privacy policy.</p>
       <h2>Seeing or deleting it</h2>
       <p>You can ask to see your details, correct them or have them deleted at any time. Send a message on WhatsApp: <a href={site.hello}>{site.phone}</a>.</p>
       <h2>Photos on this website</h2>

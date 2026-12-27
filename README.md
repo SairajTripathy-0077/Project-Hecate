@@ -23,27 +23,27 @@ To see it on your phone, connect the phone to the same Wi-Fi and open the "Netwo
 Do these once, in this order.
 
 1. **GitHub.** Make the repository private: Settings, then General, then "Change visibility" at the bottom. Then push this folder to it.
-2. **Netlify.** Make a free account at [netlify.com](https://www.netlify.com). Choose "Add new project", then "Import an existing project", pick GitHub and this repository, and deploy. Change nothing in the settings.
-3. **Make it public.** A new project starts private, so only you can open it. When the first version is ready, look at it, then choose **Make public**. Without this, visitors and Ritashu see a Netlify page that says they have no access.
-4. **Sign-in.** In the project on Netlify open "Project configuration", then "Identity", and enable it. Under "Registration" choose **Invite only**.
-5. **Invite.** Under "Identity", then "Users", invite Ritashu's email address, and your own.
-6. **Role.** Open each invited person there, choose "Edit settings" and type `admin` under Roles. Without it the admin stays closed for them.
-7. **Password.** The invitation email has a link. It opens the website and asks for a password. After that the admin is at `your-address/admin`. There you can change the password whenever you want.
-8. **Try it.** Change one price in the admin, press Update website, and look at the website on another phone. Send one booking from the form and find it in the admin.
-9. **Domain.** In Netlify open "Domain management" and add the domain. When it works, deploy once more, so that shared links show the new address.
+2. **Vercel.** On [vercel.com](https://vercel.com) choose "Add New", then "Project", pick this repository and deploy. Change nothing in the settings.
+3. **Storage.** In the project on Vercel open "Storage", create a **Blob** store, choose **Private** access, and connect it to this project. Bookings, photos and everything changed in the admin are kept there.
+4. **Password.** In the project open "Settings", then "Environment Variables", and add `ADMIN_PASSWORD` with the password for the admin. Use a long one: a short sentence works well. Never write it in the code.
+5. **Deploy again.** Open "Deployments" and choose "Redeploy" on the newest one. The storage and the password work only after this. The admin is at `your-address/admin`.
+6. **Try it.** Change one price in the admin, press Update website, and look at the website on another phone. Send one booking from the form and find it in the admin.
+7. **Domain.** In the project open "Settings", then "Domains", and add the domain. When it works, deploy once more, so that shared links show the new address.
+
+To change the password later, change `ADMIN_PASSWORD` and deploy again. Everyone then has to sign in with the new one.
 
 After that, every push to the main branch goes online by itself.
 
 ## What Ritashu can do alone
 
-Prices, sessions, words, photos, feedback, videos, questions, the yearly prediction, the order of the page, the phone number and social links, the password, and all booking requests. It works on a phone.
+Prices, sessions, words, photos, feedback, videos, questions, the yearly prediction, the order of the page, the phone number and social links, and all booking requests. It works on a phone.
 
 New kinds of sections, a different look, or payments need a change in the code.
 
 ## Good to know
 
 - **The admin wins.** What is saved in the admin replaces the words in the code. If you change a price in the code and nothing happens on the live website, change it in the admin.
-- **Bookings are private.** They hold names, phone numbers and birth details. Only people with the `admin` role see them. Delete the ones you no longer need. Ask Ritashu to read the privacy page (`/privacy`) before the launch.
-- **Costs.** Netlify's free plan has a monthly allowance. Each time you put a new version online uses some of it, and so do visitors. If it runs out, the website pauses until the next month or until you upgrade. Changes made in the admin do not count as new versions. Look at the usage page in Netlify after a big video goes out. The small "Powered by Netlify" badge is switched off in the settings of the project on Netlify. The Personal plan ($9 a month) has more allowance.
+- **Bookings are private.** They hold names, phone numbers and birth details. Anyone with the admin password sees them, so share it with care. Delete the ones you no longer need. Ask Ritashu to read the privacy page (`/privacy`) before the launch.
+- **Costs.** Vercel's free plan (Hobby) is only for personal, non-commercial use, so a website that sells sessions needs a paid plan. The free plan also has a monthly allowance for the storage: 10,000 reads and 2,000 writes or lists. If it runs out, the storage stops for 30 days. Look at the usage page in Vercel after a big video goes out.
 - **Photos come from Cloudinary.** The website asks Cloudinary for each photo, and shows its own copy when Cloudinary cannot send it. New photos need no extra step: Cloudinary fetches them from the live website the first time someone looks at them. To replace a photo in the project, give the new one a new file name, because Cloudinary keeps the old picture under the old name. When the website gets its own domain, change the address in Cloudinary too, under "Settings", "Upload", "Auto Upload Mapping". To switch Cloudinary off, empty `CLOUD` in `lib/photos.ts`.
-- **Undo after a mistake.** The admin has an Undo button. For yesterday's version, bring back the daily copy (`before-<date>.json` in the store `content`).
+- **Undo after a mistake.** The admin has an Undo button. For yesterday's version, bring back the daily copy (`before-<date>.json` in the folder `content` of the Blob store).

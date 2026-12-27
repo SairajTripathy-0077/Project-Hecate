@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useState } from 'react';
 import { replyLink, STATUSES, when, whenInIndia, type Booking } from '@/lib/booking';
 import { BLANK, ORIGINAL, type Content, type Group, type Session } from '@/lib/content';
 import { partName } from '@/lib/draft';
@@ -6,7 +6,6 @@ import { GROUP_NAMES, groupName, money } from '@/lib/view';
 import { Icon, type IconName } from '../Icon';
 import { CardArt } from '../site/Art';
 import { Area, CardPicker, Pills, Price, Switch, Text, Toggle, useEditor } from './editor';
-import { changePassword, myEmail } from './session';
 import type { Bookings } from './useBookings';
 
 // ---- Home
@@ -193,53 +192,4 @@ export function ShowSection({ id }: { id: string }) {
   if (id === 'facts') return <Toggle at="facts.on" label="Show on the website" />;
   const i = draft.order.findIndex((o) => o.id === id);
   return i < 0 || id === 'book' ? null : <Toggle at={`order.${i}.on`} label="Show on the website" />;
-}
-
-// ---- Password
-
-const NOT_CHANGED = {
-  wrong: 'The password you use now is not right. Try again.',
-  signin: 'You have been signed out. Sign in again, then change the password.',
-  failed: 'This did not work. Check the internet, wait a minute and try again.',
-};
-
-export function Password({ back }: { back: () => void }) {
-  const { say } = useEditor();
-  const [email, setEmail] = useState('');
-  const [show, setShow] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [wrong, setWrong] = useState('');
-  useEffect(() => { myEmail().then(setEmail, () => {}); }, []);
-
-  async function submit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const typed = new FormData(e.currentTarget);
-    setBusy(true);
-    setWrong('');
-    const result = await changePassword(String(typed.get('now')), String(typed.get('next')));
-    setBusy(false);
-    if (result !== 'changed') return setWrong(NOT_CHANGED[result]);
-    say('Password changed. Use the new one the next time you sign in.');
-    back();
-  }
-
-  const box = { className: 'a-in', type: show ? 'text' : 'password', required: true, autoCapitalize: 'none', autoCorrect: 'off', spellCheck: false };
-  return (
-    <form className="a-form" onSubmit={submit}>
-      <p className="a-intro">Choose a new password for your admin. You need it the next time you sign in{email && ' as ' + email}.</p>
-      {/* tells the phone which saved password to update */}
-      <input type="email" name="email" autoComplete="username" value={email} readOnly hidden />
-      <label className="a-f"><span className="a-lab">Password you use now</span>
-        <input {...box} name="now" autoComplete="current-password" />
-        <span className="a-help">Forgot it? Sign out, then press “Forgot the password?”</span>
-      </label>
-      <label className="a-f"><span className="a-lab">New password</span>
-        <input {...box} name="next" autoComplete="new-password" minLength={10} />
-        <span className="a-help">At least 10 characters. A short sentence works well.</span>
-      </label>
-      <div className="a-tog"><span className="a-lab a-grow">Show what I type</span><Switch on={show} label="Show what I type" flip={() => setShow(!show)} /></div>
-      {wrong && <p className="a-wrong" role="alert">{wrong}</p>}
-      <div><button type="submit" className="a-btn" disabled={busy}>{busy ? 'One moment…' : 'Save new password'}</button></div>
-    </form>
-  );
 }

@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { saveContent } from '@/app/admin/actions';
 import { clean, type Content, type Part, type Stamps } from '@/lib/content';
 import { changedParts, countChanges, setAt } from '@/lib/draft';
-import { withSession } from './session';
 
 type State = { draft: Content; live: Content; stamps: Stamps; past: Content[]; lastBox: string; lastAt: number };
 
@@ -57,7 +56,7 @@ export function useDraft(start: { content: Content; stamps: Stamps }) {
     if (!parts.length || saving) return null;
     setSaving(true);
     try {
-      const result = await withSession(() => saveContent(pick(sent, parts), s.stamps, force));
+      const result = await saveContent(pick(sent, parts), s.stamps, force);
       if (result.ok)
         set((s) => ({
           ...s,

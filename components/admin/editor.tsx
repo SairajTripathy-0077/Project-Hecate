@@ -4,10 +4,9 @@ import { BLANK, CARDS, digits, link, type Content, type Photo } from '@/lib/cont
 import { changeYear, getAt, setAt } from '@/lib/draft';
 import { Icon } from '../Icon';
 import { CardArt } from '../site/Art';
-import { withSession } from './session';
 import { shrink } from './shrink';
 
-export type View = 'home' | 'bookings' | 'sessions' | 'page' | 'photos' | 'contact' | 'password' | 'section' | 'session';
+export type View = 'home' | 'bookings' | 'sessions' | 'page' | 'photos' | 'contact' | 'section' | 'session';
 
 /** What every box in the admin can use. "at" is a place in the content, like "hero.title" or "facts.items.0.a". */
 export type Editor = {
@@ -155,7 +154,7 @@ export function PhotoBox({ at, label }: { at: string; label: string }) {
     try {
       const form = new FormData();
       form.set('photo', await shrink(file), 'photo');
-      const result = await withSession(() => uploadPhoto(form));
+      const result = await uploadPhoto(form);
       if (!result.ok) return say(result.why === 'signin' ? 'You have been signed out. Sign in again, then add the photo.' : 'That photo could not be used. Please choose another one.');
       const next: Photo = { src: result.src, alt: '', y: 50 };
       // the drawn chakras were placed for the first photo only

@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { changeBooking, deleteBooking, getBookings } from '@/app/admin/actions';
 import type { Booking, Status } from '@/lib/booking';
-import { withSession } from './session';
 
 /** The booking requests, newest first. They load when the admin opens and again when you come back to it. */
 export function useBookings(say: (text: string) => void) {
@@ -13,7 +12,7 @@ export function useBookings(say: (text: string) => void) {
   const load = useCallback(async (after = '') => {
     last.current = Date.now();
     try {
-      const got = await withSession(() => getBookings(after));
+      const got = await getBookings(after);
       if (!got.ok) return setState('failed');
       setList((old) => (after ? [...old, ...got.bookings] : got.bookings));
       setMore(got.more);
@@ -31,10 +30,10 @@ export function useBookings(say: (text: string) => void) {
   }, [load]);
 
   /** Shows the change at once, and takes it back when it could not be saved */
-  async function act(next: (all: Booking[]) => Booking[], work: () => Promise<{ ok: boolean; why?: string }>) {
+  async function act(next: (all: Booking[]) => Booking[], work: () => Promise<{ ok: boolean }>) {
     const before = list;
     setList(next);
-    const result = await withSession(work).catch(() => ({ ok: false }));
+    const result = await work().catch(() => ({ ok: false }));
     if (result.ok) return;
     setList(before);
     say('This could not be saved. Check the internet and try again.');

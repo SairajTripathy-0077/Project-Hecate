@@ -1,10 +1,11 @@
 import 'server-only';
 import { randomBytes } from 'node:crypto';
+import { unstable_cache } from 'next/cache';
 import { cache } from 'react';
 import { STATUSES, type Booking, type BookingForm, type Status } from './booking';
 import { clean, merge, ORIGINAL, PARTS, problem, same, stampsOf, type Content, type Part, type Saved, type Stamps } from './content';
 import { label, money } from './view';
-import { box, text } from './store';
+import { box, inBlob, text } from './store';
 
 // ---- the content of the website
 
@@ -14,6 +15,12 @@ async function readSaved(): Promise<{ saved: Saved; version: string }> {
   const found = await (await box('content')).read(KEY);
   return found ? { saved: JSON.parse(text(found.data)) as Saved, version: found.version } : { saved: {}, version: '' };
 }
+
+/** A save in the admin renews what carries this tag */
+export const CONTENT_TAG = 'content';
+// Vercel's free plan allows 10,000 reads of the storage a month, so visits share one copy. It is renewed at every save, and each hour to be safe.
+const sharedCopy = unstable_cache(async () => (await readSaved()).saved, ['saved-content', process.env.VERCEL_ENV ?? ''], { tags: [CONTENT_TAG], revalidate: 3600 });
+const savedForVisitors = async () => (inBlob() ? sharedCopy() : (await readSaved()).saved);
 
 /** Gives up after a while, so that slow storage never keeps a visitor waiting */
 function within<T>(ms: number, work: Promise<T>): Promise<T> {
@@ -27,7 +34,7 @@ let newest: Content | null = null; // the last content this server has read
 /** For visitors. If the storage cannot be reached in time the website stays up: with the last content, or without prices, because the original ones may be old. */
 export const contentForVisitors = cache(async (): Promise<Content> => {
   try {
-    newest = merge((await within(5000, readSaved())).saved);
+    newest = merge(await within(5000, savedForVisitors()));
     return newest;
   } catch (e) {
     console.error('Saved content could not be read:', e);
