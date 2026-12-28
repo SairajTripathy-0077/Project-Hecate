@@ -1,5 +1,6 @@
 import type { SectionProps } from '../Site';
 import { Art, Ornament } from '../Art';
+import { GiveFeedback } from '../GiveFeedback';
 
 export function Feedback({ site, bg }: SectionProps) {
   const { feedback, contact, words } = site.c;
@@ -19,6 +20,7 @@ export function Feedback({ site, bg }: SectionProps) {
           ))}
         </div>
         <p className="feedback-note middle">{feedback.note} {contact.instagram && <a href={contact.instagram}>{contact.instagramName}</a>}</p>
+        <GiveFeedback words={feedback} />
       </div>
     </section>
   );

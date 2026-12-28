@@ -1,16 +1,25 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { changeBooking, deleteBooking, getBookings } from '@/app/admin/actions';
 import type { Booking, Status } from '@/lib/booking';
 
-/** The booking requests, newest first. They load when the admin opens and again when you come back to it. */
+/** Loads when the admin opens and again when you come back to it */
+export function useFresh(load: () => Promise<void>) {
+  useEffect(() => {
+    let last = Date.now();
+    void load();
+    const back = () => { if (document.visibilityState === 'visible' && Date.now() - last > 30_000) { last = Date.now(); void load(); } };
+    document.addEventListener('visibilitychange', back);
+    return () => document.removeEventListener('visibilitychange', back);
+  }, [load]);
+}
+
+/** The booking requests, newest first */
 export function useBookings(say: (text: string) => void) {
   const [list, setList] = useState<Booking[]>([]);
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading');
   const [more, setMore] = useState(false);
-  const last = useRef(0);
 
   const load = useCallback(async (after = '') => {
-    last.current = Date.now();
     try {
       const got = await getBookings(after);
       if (!got.ok) return setState('failed');
@@ -22,12 +31,7 @@ export function useBookings(say: (text: string) => void) {
     }
   }, []);
 
-  useEffect(() => {
-    void load();
-    const back = () => { if (document.visibilityState === 'visible' && Date.now() - last.current > 30_000) void load(); };
-    document.addEventListener('visibilitychange', back);
-    return () => document.removeEventListener('visibilitychange', back);
-  }, [load]);
+  useFresh(load);
 
   /** Shows the change at once, and takes it back when it could not be saved */
   async function act(next: (all: Booking[]) => Booking[], work: () => Promise<{ ok: boolean }>) {

@@ -255,35 +255,48 @@
   "feedback": {
     "menu": "Feedback",
     "title": "Feedback",
-    "text": "Real messages from clients, shared without names.",
+    "text": "Real messages from clients and visitors.",
     "note": "Experiences differ from person to person. More on Instagram,",
+    "give": "Share your feedback",
+    "giveName": "Your name",
+    "giveText": "Your feedback",
+    "giveNote": "Your message is read first. It can then be shown here with your name.",
+    "giveButton": "Send feedback",
+    "giveThanks": "Thank you! Your feedback has been sent.",
+    "giveFailed": "This could not be sent. Please try again in a few minutes.",
     "items": [
       {
+        "id": "",
         "t": "Feeling better",
         "q": "Yes madam Accha lag raha\nKal se to 100times better\nPar aisa kyu ho raha tha\nI am actually very strong person",
         "g": "Yes, I am feeling good. 100 times better than yesterday. But why was this happening? I am actually a very strong person."
       },
       {
+        "id": "",
         "t": "Long-time client",
         "q": "Thank u ma’am 🙏🥺 apse reading lene ke baad mere janme jaan ayi...itni long timese apse reading le rahi hu....apki readings bohot accurate hoti hai...and I trust u",
         "g": "I felt alive again after your reading. I have been coming to you for a long time, your readings are very accurate, and I trust you."
       },
       {
+        "id": "",
         "t": "Live session",
         "q": "Aapse mai live session mai pucha tha ki meri job kab lagegi aapne mujhe bola ki march mai apki job lag jaygi.. Aur sach mai mujhe job lag gayi mam.. Thanku so much mam. Thanku universe 🙏",
         "g": "I asked in a live session when I would get a job. You said March, and I really did get one."
       },
       {
+        "id": "",
         "t": "Meditation",
         "q": "Ever since i started meditating with you ... I want to work more on myself ... you have given me hope to live life in a different way. My perspective changed completely.",
         "g": ""
       },
       {
+        "id": "",
         "t": "Love",
         "q": "Apke bracelet ne sachme mere lifeme new love laya hai 😊 ... se move on ho gayi mai puri tarah 😊 Mai khush hu abhi bohot 😊 Thanks to you 😊",
         "g": "Your bracelet really has brought new love into my life. I have moved on completely. I am very happy now. Thanks to you."
       },
       {
+        "id": "",
         "t": "Tarot reading",
         "q": "You solved lot of my problems. My intuition was correct. Thank you ☺️ You are godsend",
         "g": ""
@@ -862,15 +875,15 @@
     "items": [
       {
         "a": "What you share",
-        "b": "The booking form asks for your name, phone number, the session you want, a date and time, and your language. Some sessions also need your birth date, time and place. You can add a question if you like."
+        "b": "The booking form asks for your name, phone number, the session you want, a date and time, and your language. Some sessions also need your birth date, time and place. You can add a question if you like. If you leave feedback, that is your name and your message."
       },
       {
         "a": "What it is used for",
-        "b": "Your details are used to arrange and prepare your session, and for nothing else. They are not sold, and they are not used for advertising."
+        "b": "Your booking details are used to arrange and prepare your session, and for nothing else. They are not sold, and they are not used for advertising. Feedback can be shown on this website with the name you gave."
       },
       {
         "a": "Where it is kept",
-        "b": "Your request is kept in the private booking list of this website, which is stored by Vercel, the company that hosts the website. Only people who look after the bookings can open it. The message you send on WhatsApp is handled by WhatsApp under its own privacy policy."
+        "b": "Your request or feedback is kept in the private lists of this website, which are stored by Vercel, the company that hosts the website. Only people who look after the website can open them. The message you send on WhatsApp is handled by WhatsApp under its own privacy policy."
       },
       {
         "a": "Photos on this website",

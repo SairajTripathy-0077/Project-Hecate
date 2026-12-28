@@ -2,6 +2,7 @@ import { createContext, useContext, useId, useState, type ReactNode } from 'reac
 import { uploadPhoto } from '@/app/admin/actions';
 import { BLANK, CARDS, digits, link, type Content, type Photo } from '@/lib/content';
 import { changeYear, getAt, setAt } from '@/lib/draft';
+import type { Message } from '@/lib/feedback';
 import { Icon } from '../Icon';
 import { CardArt } from '../site/Art';
 import { shrink } from './shrink';
@@ -23,7 +24,15 @@ export type Editor = {
   /** The open item of a list, like "facts.items.0" */
   item: string;
   openItem: (id: string) => void;
+  /** Feedback from visitors that is not on the website */
+  messages: Message[];
+  removeMessage: (id: string) => void;
 };
+
+/** Asks once more before something is deleted for good */
+export function Sure({ ask, yes, no }: { ask: string; yes: () => void; no: () => void }) {
+  return <div className="a-sure" role="alert"><p>{ask}</p><button type="button" className="a-btn" onClick={yes}>Delete</button><button type="button" className="a-btn2" onClick={no}>Keep it</button></div>;
+}
 export const EditorContext = createContext<Editor | null>(null);
 export const useEditor = () => useContext(EditorContext)!;
 

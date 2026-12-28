@@ -51,7 +51,13 @@ export type Content = {
   care: { menu: string; title: string; text: string; note: string; photo: Photo };
   akashic: { menu: string; title: string; text: string; button: string; photo: Photo };
   chakra: { menu: string; title: string; text: string; button: string; photo: Photo; dots: boolean; items: Pair[] };
-  feedback: { menu: string; title: string; text: string; note: string; items: { t: string; q: string; g: string }[] };
+  feedback: {
+    menu: string; title: string; text: string; note: string;
+    /** The form where visitors leave feedback */
+    give: string; giveName: string; giveText: string; giveNote: string; giveButton: string; giveThanks: string; giveFailed: string;
+    /** "id" is there when a visitor wrote it in the form */
+    items: { id: string; t: string; q: string; g: string }[];
+  };
   moon: { menu: string; title: string; text: string; button: string; photo: Photo; items: Pair[] };
   about: { menu: string; title: string; text: string; photo1: Photo; photo2: Photo; photo3: Photo };
   watch: {
@@ -103,7 +109,7 @@ export const BLANK: Record<string, object> = {
   'need.items': { q: '', to: 't30' },
   'year.items': { a: '', b: '' },
   'chakra.items': { a: '', b: '' },
-  'feedback.items': { t: '', q: '', g: '' },
+  'feedback.items': { id: '', t: '', q: '', g: '' },
   'moon.items': { a: '', b: '' },
   'watch.items': { url: '', t: '', s: '', len: '', views: '' },
   'watch.reels': { url: '', tag: '', t: '', s: '' },
@@ -186,7 +192,7 @@ function fit(shape: unknown, value: unknown, path: string): unknown {
   if (key === 'id' || key === 'to') return value.replace(/[^\w-]/g, '').slice(0, 40);
   if (key === 'group') return GROUPS.includes(value as Group) ? value : shape;
   if (key === 'art') return CARDS.some(([name]) => name === value) ? value : shape;
-  if (/^(form|words)\./.test(path) && !value.trim()) return shape; // a button or a box without its words would be useless
+  if (/^(form\.|words\.|feedback\.give)/.test(path) && !value.trim()) return shape; // a button or a box without its words would be useless
   return value.slice(0, 5000);
 }
 

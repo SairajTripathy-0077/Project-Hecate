@@ -79,10 +79,15 @@ export function replyLink(b: Booking): string {
   return `https://wa.me/${to}?text=${encodeURIComponent(text)}`;
 }
 
+/** Takes texts out of something that arrived on the server, none longer than its "max" */
+export function reader(input: unknown) {
+  const given = (input && typeof input === 'object' ? input : {}) as Record<string, unknown>;
+  return (key: string, max: number) => (typeof given[key] === 'string' ? (given[key] as string).trim().slice(0, max) : '');
+}
+
 /** Checks a form that arrived on the server. Returns null when it should not be kept. */
 export function checkForm(input: unknown): BookingForm | null {
-  const given = (input && typeof input === 'object' ? input : {}) as Record<string, unknown>;
-  const text = (key: string, max: number) => (typeof given[key] === 'string' ? (given[key] as string).trim().slice(0, max) : '');
+  const text = reader(input);
   const form: BookingForm = {
     session: text('session', 40), name: text('name', 100), phone: text('phone', 24), birth: text('birth', 200),
     date: text('date', 10), time: text('time', 5), zone: text('zone', 60), lang: text('lang', 40), note: text('note', 1500), website: text('website', 100),

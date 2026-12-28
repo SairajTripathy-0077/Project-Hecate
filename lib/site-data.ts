@@ -4,6 +4,7 @@ import { unstable_cache } from 'next/cache';
 import { cache } from 'react';
 import { STATUSES, type Booking, type BookingForm, type Status } from './booking';
 import { clean, merge, ORIGINAL, PARTS, problem, same, stampsOf, type Content, type Part, type Saved, type Stamps } from './content';
+import type { Message } from './feedback';
 import { label, money } from './view';
 import { box, inBlob, text } from './store';
 
@@ -109,6 +110,31 @@ export async function setBookingStatus(id: string, status: Status): Promise<void
 export async function removeBooking(id: string): Promise<void> {
   await (await box('bookings')).remove(id + '.json');
 }
+
+// ---- feedback from visitors, all of it in one small file, so that a look at it costs one read
+
+const WAITING = 'waiting.json';
+
+export async function listFeedback(): Promise<Message[]> {
+  const found = await (await box('feedback')).read(WAITING);
+  return found ? (JSON.parse(text(found.data)) as Message[]) : [];
+}
+
+/** False when "make" refuses with null, or when too many others were writing at the same moment */
+async function changeFeedback(make: (all: Message[]) => Message[] | null): Promise<boolean> {
+  const store = await box('feedback');
+  for (let tries = 0; tries < 4; tries++) {
+    const found = await store.read(WAITING);
+    const all = found ? (JSON.parse(text(found.data)) as Message[]) : [], next = make(all);
+    if (!next) return false;
+    if (next.length === all.length || (await store.write(WAITING, JSON.stringify(next), found ? { version: found.version } : 'new'))) return true;
+  }
+  return false;
+}
+
+// At most 200 wait at a time, so that spam can not fill the storage.
+export const addFeedback = (message: Omit<Message, 'id'>) => changeFeedback((all) => (all.length < 200 ? [{ id: newId(), ...message }, ...all] : null));
+export const removeFeedback = (ids: string[]) => changeFeedback((all) => all.filter((m) => !ids.includes(m.id)));
 
 // ---- photos added in the admin
 

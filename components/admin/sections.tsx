@@ -1,7 +1,8 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import type { Content, Page, Pair, SectionId } from '@/lib/content';
+import type { Message } from '@/lib/feedback';
 import { label } from '@/lib/view';
-import { Address, Area, Choose, Go, Link, List, Phone, PhotoBox, Several, Text, Toggle, useEditor, Year } from './editor';
+import { Address, Area, Choose, Go, Link, List, Phone, PhotoBox, Several, Sure, Text, Toggle, useEditor, Year } from './editor';
 
 // Which boxes each part of the website has in the admin. A new section on the website needs an entry here.
 
@@ -30,6 +31,31 @@ function Asks() {
       {(at) => <><Text at={at + '.q'} label="Question" /><Choose at={at + '.to'} label="Session it leads to" options={sessions} /></>}
     </List>
   );
+}
+
+/** Feedback that a visitor wrote on the website. Nobody else sees it until it is added here. */
+function Visitor({ message: m }: { message: Message }) {
+  const { change, openItem, say, removeMessage } = useEditor();
+  const [sure, setSure] = useState(false);
+  const add = () => {
+    openItem('');
+    change((c) => ({ ...c, feedback: { ...c.feedback, items: [{ id: m.id, t: m.name, q: m.words, g: '' }, ...c.feedback.items] } }));
+    say('Added to the messages. Press Update website to show it.');
+  };
+  return (
+    <article className="a-req">
+      <h3 className="a-name">{m.name}</h3>
+      <p className="a-req-more">“{m.words}”</p>
+      {sure ? <Sure ask="Delete this feedback for good?" yes={() => removeMessage(m.id)} no={() => setSure(false)} />
+        : <div className="a-req-acts"><button type="button" className="a-btn" onClick={add}>Add to the website</button><button type="button" className="a-btn2" onClick={() => setSure(true)}>Delete</button></div>}
+    </article>
+  );
+}
+
+function FromVisitors() {
+  const { messages } = useEditor();
+  if (!messages.length) return null;
+  return <section><h2 className="a-h2 a-visitors">New from visitors</h2>{messages.map((m) => <Visitor key={m.id} message={m} />)}</section>;
 }
 
 function ServicePages() {
@@ -151,6 +177,7 @@ export const EDITORS: Record<Exclude<keyof Content, 'order' | 'sessions' | 'cont
   ),
   feedback: () => (
     <>
+      <FromVisitors />
       <List<Item<'feedback'>> at="feedback.items" label="Messages" add="Add feedback" newestFirst name={(it) => it.t || 'New feedback'} small={(it) => it.q}>
         {(at) => (
           <>
@@ -163,6 +190,14 @@ export const EDITORS: Record<Exclude<keyof Content, 'order' | 'sessions' | 'cont
       <Text at="feedback.title" label="Title" />
       <Area at="feedback.text" label="Text" />
       <Text at="feedback.note" label="Note under the messages" />
+      <h2 className="a-h2">Form for visitors</h2>
+      <Text at="feedback.give" label="Button that opens the form" />
+      <Text at="feedback.giveName" label="Name" />
+      <Text at="feedback.giveText" label="Message" />
+      <Text at="feedback.giveNote" label="Line about showing it" />
+      <Text at="feedback.giveButton" label="Button that sends it" />
+      <Text at="feedback.giveThanks" label="After it was sent" />
+      <Text at="feedback.giveFailed" label="When it could not be sent" />
       <Menu part="feedback" />
     </>
   ),

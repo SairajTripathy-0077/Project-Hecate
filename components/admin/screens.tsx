@@ -5,13 +5,13 @@ import { partName } from '@/lib/draft';
 import { groupName, money } from '@/lib/view';
 import { Icon, type IconName } from '../Icon';
 import { CardArt } from '../site/Art';
-import { Area, CardPicker, Pills, Price, Switch, Text, Toggle, useEditor } from './editor';
+import { Area, CardPicker, Go, Pills, Price, Sure, Switch, Text, Toggle, useEditor } from './editor';
 import type { Bookings } from './useBookings';
 
 // ---- Home
 
 export function Home({ bookings }: { bookings: Bookings }) {
-  const { draft, go, change, openItem } = useEditor();
+  const { draft, go, change, openItem, messages } = useEditor();
   const addTo = (part: 'feedback' | 'watch') => () => {
     change((c) => ({ ...c, [part]: { ...c[part], items: [BLANK[part + '.items'], ...c[part].items] } }));
     go('section', part);
@@ -32,6 +32,7 @@ export function Home({ bookings }: { bookings: Bookings }) {
   return (
     <>
       <p className="a-intro">Change anything on the website here. Check it in the preview, then press Update website.</p>
+      {messages.length > 0 && <Go to="section" id="feedback">New feedback from visitors: {messages.length}</Go>}
       <div className="a-tasks">
         {tasks.map(([name, icon, act]) => <button key={icon} type="button" className="a-task" onClick={act}><span className="a-dot"><Icon name={icon} /></span><span className="a-grow">{name}</span><Icon name="next" size={18} width={2} /></button>)}
       </div>
@@ -75,7 +76,7 @@ function Request({ booking: b, bookings }: { booking: Booking; bookings?: Bookin
       {b.birth && <p className="a-req-more"><b>Birth details:</b> {b.birth}</p>}
       {b.note && <p className="a-req-more">“{b.note}”</p>}
       {bookings && sure && (
-        <div className="a-sure" role="alert"><p>Delete this request for good?</p><button type="button" className="a-btn" onClick={() => bookings.remove(b.id)}>Delete</button><button type="button" className="a-btn2" onClick={() => setSure(false)}>Keep it</button></div>
+        <Sure ask="Delete this request for good?" yes={() => bookings.remove(b.id)} no={() => setSure(false)} />
       )}
       {bookings && !sure && (
         <div className="a-req-acts">

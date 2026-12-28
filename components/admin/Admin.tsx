@@ -11,6 +11,7 @@ import { BookingList, Home, PageParts, SessionEditor, Sessions, ShowSection } fr
 import { Contact, EDITORS, Photos } from './sections';
 import { useBookings } from './useBookings';
 import { useDraft } from './useDraft';
+import { useMessages } from './useMessages';
 import { useMedia, useScreen } from './useScreen';
 
 const PLACES: { view: View; name: string; short: string; icon: IconName }[] = [
@@ -45,6 +46,7 @@ export function Admin({ content, stamps, practice }: { content: Content; stamps:
   const look = useCallback((selector: string) => setTarget((t) => ({ selector, n: t.n + 1 })), []);
   const pane = useRef<HTMLElement>(null);
   const bookings = useBookings(say);
+  const { messages: all, removeMessage } = useMessages(say);
 
   // a new screen starts at its top, and the preview moves to the same part of the website
   const tapped = useRef(false);
@@ -67,7 +69,8 @@ export function Admin({ content, stamps, practice }: { content: Content; stamps:
     else if (result.why !== 'newer') say('This could not be saved. Check the internet, reload the page and try again. Your changes are kept.');
   }
 
-  const editor = useMemo<Editor>(() => ({ draft, put, change, go, look, say, item, openItem }), [draft, put, change, go, look, say, item]);
+  const messages = useMemo(() => all.filter((m) => !draft.feedback.items.some((it) => it.id === m.id)), [all, draft.feedback.items]);
+  const editor = useMemo<Editor>(() => ({ draft, put, change, go, look, say, item, openItem, messages, removeMessage }), [draft, put, change, go, look, say, item, messages, removeMessage]);
   const session = view === 'session' ? draft.sessions.find((s) => s.id === id) : undefined;
   const Section = view === 'section' ? EDITORS[id as keyof typeof EDITORS] : undefined;
   const nested = view === 'section' || view === 'session';

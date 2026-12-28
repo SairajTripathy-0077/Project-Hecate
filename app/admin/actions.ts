@@ -2,9 +2,10 @@
 import { updateTag } from 'next/cache';
 import type { Part, Stamps } from '@/lib/content';
 import type { Booking, Status } from '@/lib/booking';
+import type { Message } from '@/lib/feedback';
 import { letIn, letOut, whoIsThere } from '@/lib/auth';
 import { brake } from '@/lib/brake';
-import { addPhoto, CONTENT_TAG, listBookings, removeBooking, saveParts, setBookingStatus, type SaveResult } from '@/lib/site-data';
+import { addPhoto, CONTENT_TAG, listBookings, listFeedback, removeBooking, removeFeedback, saveParts, setBookingStatus, type SaveResult } from '@/lib/site-data';
 
 const tooManyTries = brake(10);
 
@@ -27,6 +28,8 @@ export async function saveContent(changes: Partial<Record<Part, unknown>>, stamp
   if (!(await isAdmin())) return SIGN_IN;
   const result = await saveParts(changes, stamps, force === true);
   if (result.ok) updateTag(CONTENT_TAG); // the next visitor sees the change
+  // Feedback that is on the website now does not wait any more. If this fails nothing is lost, the admin hides it anyway.
+  if (result.ok && result.saved.feedback) await removeFeedback(result.saved.feedback.items.map((it) => it.id)).catch(() => {});
   return result;
 }
 
@@ -41,6 +44,16 @@ export async function uploadPhoto(form: FormData): Promise<{ ok: true; src: stri
 export async function getBookings(after = ''): Promise<{ ok: true; bookings: Booking[]; more: boolean } | SignIn> {
   if (!(await isAdmin())) return SIGN_IN;
   return { ok: true, ...(await listBookings(String(after))) };
+}
+
+export async function getFeedback(): Promise<{ ok: true; messages: Message[] } | SignIn> {
+  if (!(await isAdmin())) return SIGN_IN;
+  return { ok: true, messages: await listFeedback() };
+}
+
+export async function deleteFeedback(id: string): Promise<{ ok: boolean }> {
+  if (!(await isAdmin())) return SIGN_IN;
+  return { ok: await removeFeedback([String(id)]) };
 }
 
 export async function changeBooking(id: string, status: Status): Promise<{ ok: true } | SignIn> {
